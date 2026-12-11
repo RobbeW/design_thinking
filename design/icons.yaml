@@ -1,0 +1,461 @@
+# Persona-bouwer — icon design spec and inventory (v1, 2026-12-11)
+#
+# Purpose: one consistent family of simple line icons for the persona builder (persona/),
+# drawn by small worker agents, checked automatically, reviewed visually by the Director.
+#
+# Workers: read only this file plus the batch you are given. Draw the icons listed in your batch,
+# write them to `output.path`, run `checks.command`, and stop. Do not edit persona/*.js, persona/*.css,
+# content/, or other batches. Do not invent new icons. Report in at most 400 words.
+
+meta:
+  version: 1
+  status: ready-for-workers
+  owner: Director (scope, review, integration into the app)
+  content_source: content/persona-content.json      # icon ids = element ids in this file
+  brand_source: brand_motion.md                      # tokens below are copied from it
+  total_icons: 33                                    # 8 rol + 12 kenmerk + 10 functie + 3 locatie
+
+# ---------------------------------------------------------------------------
+# 1. Colours (all hex values must be quoted strings in SVG output)
+# ---------------------------------------------------------------------------
+colors:
+  ink: "#001E2D"            # brand-primary / navy — default icon colour
+  blue: "#006394"           # brand-primary-hover / school blue
+  accent_soft: "#A4C6D7"    # light blue — ONLY as an inner fill inside a navy outline (1.8:1 on white)
+  tint: "#EEF3F6"           # brand-tint — badge background
+  muted: "#597280"          # muted text colour
+  white: "#FFFFFF"
+  line: "#C9D6DD"           # light border
+  forbidden: ["#C62606"]    # school red is decoration only: never in icons
+  contrast_checked:         # WCAG 1.4.11 non-text contrast, need >= 3:1
+    - { fg: "#001E2D", bg: "#EEF3F6", ratio: 15.35 }
+    - { fg: "#006394", bg: "#EEF3F6", ratio: 5.85 }
+    - { fg: "#001E2D", bg: "#FFFFFF", ratio: 17.16 }
+    - { fg: "#597280", bg: "#FFFFFF", ratio: 5.07 }
+    - { fg: "#A4C6D7", bg: "#001E2D", ratio: 9.51 }
+    - { fg: "#FFFFFF", bg: "#001E2D", ratio: 17.16 }
+
+# ---------------------------------------------------------------------------
+# 2. Icon construction rules (every icon file)
+# ---------------------------------------------------------------------------
+style:
+  canvas: { viewBox: "0 0 24 24", width: 24, height: 24 }
+  live_area: { x_min: 2, y_min: 2, x_max: 22, y_max: 22 }   # nothing outside; 2 px safety margin
+  keylines:                                                  # visual weight guides, pick the closest
+    circle: { cx: 12, cy: 12, r: 10 }
+    square: { x: 3, y: 3, width: 18, height: 18 }
+    portrait_rect: { x: 5, y: 2, width: 14, height: 20 }
+    landscape_rect: { x: 2, y: 5, width: 20, height: 14 }
+  root_attributes:                                          # exactly these on <svg>
+    xmlns: "http://www.w3.org/2000/svg"
+    viewBox: "0 0 24 24"
+    width: "24"
+    height: "24"
+    fill: "none"
+    stroke: "currentColor"
+    stroke-width: "2"
+    stroke-linecap: "round"
+    stroke-linejoin: "round"
+  stroke:
+    width: 2                # never change per element
+    min_gap_between_strokes: 2
+    min_detail_size: 2      # dots: circle r=1 with fill="currentColor" stroke="none"
+    corner_radius: 1-2      # for rects / rounded corners
+  allowed_elements: [path, circle, ellipse, rect, line, polyline, polygon]
+  forbidden: [text, image, use, style, script, filter, linearGradient, radialGradient, mask, clipPath, foreignObject, "transform attribute", "class attribute", "id attribute"]
+  max_elements: 10
+  max_file_bytes: 1500
+  fills:
+    default: none
+    dots: 'fill="currentColor" stroke="none"'
+    accent: 'optional, at most ONE closed shape per icon, fill="#A4C6D7" stroke="none", placed BEFORE (under) the outline it sits in'
+  coordinates: "integers or .5 steps preferred; at most 1 decimal"
+  content_rules:
+    - "Objects and places only. No people, faces, hands or bodies (grote-groep may use abstract head-and-shoulder shapes)."
+    - "Kenmerk icons show the thing involved (glasses, hearing aid, bus), never the person who has the kenmerk."
+    - "No letters, digits or words. Count with dots (rol: grade = number of dots)."
+    - "Same visual weight across the family: compare with the keylines; the icon should fill roughly 16-20 px of the 24 grid."
+    - "Readable at 16 px: test by imagining the icon at 2/3 size; drop details that turn into noise."
+
+output:
+  path: "persona/icons/{category}/{id}.svg"     # category = rol | kenmerk | functie | locatie
+  file_template: |
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- elements here, no other attributes on <svg> -->
+    </svg>
+  usage_in_app: 'Decorative: inlined with aria-hidden="true" focusable="false"; the visible title already names the element.'
+
+checks:
+  command: "node design/check-icons.mjs"              # validates every file in persona/icons/ against this spec
+  single_batch: "node design/check-icons.mjs --batch B1"
+  visual_review: "design/icons-preview.html via http://localhost:8000/design/icons-preview.html (Director only)"
+
+# ---------------------------------------------------------------------------
+# 3. Placement inside the app (CSS px, origin = top-left of the component's border box)
+#    The Director integrates these; workers only draw the 24x24 icons.
+# ---------------------------------------------------------------------------
+placements:
+  draft_card:                         # persona/ step screens, .dcard (≈352 px wide at 1440, ≈339 px at 375)
+    component: ".dcard"
+    badge:
+      anchor: top-right
+      top: 16
+      right: 16
+      width: 48
+      height: 48
+      radius: 12
+    icon: { size: 28, offset_in_badge: { x: 10, y: 10 } }
+    text_clearance: "padding-right: 72px on .dcard__cat and .dcard__title so text never runs under the badge"
+    badge_colors:
+      rol:     { background: "#EEF3F6", border: "none", icon: "#001E2D" }
+      kenmerk: { background: "#EEF3F6", border: "none", icon: "#006394" }
+      functie: { background: "#FFFFFF", border: "1px solid #C9D6DD", icon: "#001E2D" }
+      locatie: { background: "#FFFFFF", border: "1px solid #C9D6DD", icon: "#597280" }
+    selected_state: "badge unchanged; the card keeps its flat fill + inset bar"
+
+  persona_card_header:                # .pcard__head, navy background
+    component: ".pcard__avatar (64x64 circle with initials)"
+    role_badge:
+      shows: rol
+      position: { left: 40, top: 40 }          # relative to the avatar box; overlaps its bottom-right
+      size: 28
+      shape: circle
+      background: "#FFFFFF"
+      border: "2px solid #001E2D"
+      icon: { size: 18, color: "#001E2D", offset: { x: 5, y: 5 } }
+
+  persona_card_brief:                 # .pcard__brief, tint background
+    functie_icon: { size: 20, inline_before: "Opdracht: een ruimte voor …", gap: 8, vertical_align: "-4px", color: "#001E2D" }
+    locatie_icon: { size: 18, inline_before: "BOUWPLEK (VOOR STRAKS) label", gap: 6, vertical_align: "-3px", color: "#597280" }
+
+  persona_card_problem:               # heading "Wat loopt mis?" — the problem comes from the kenmerk
+    kenmerk_icon: { size: 20, inline_before: "h3 Wat loopt mis?", gap: 8, vertical_align: "-4px", color: "#006394" }
+
+  generate_animation_card:            # .gen__card, 92x122, on navy stage
+    icon: { size: 32, x: 30, y: 18, color: "#001E2D" }
+    title: { y_from: 58, font_size: 11, align: center }
+
+  name_step_summary:                  # list "Je kaarten" on the name step (optional, nice to have)
+    icon: { size: 16, inline_before: "each pick title", gap: 8, color: "#597280" }
+
+  not_used_on: ["stepper buttons", "start screen", "teacher dialog", "launch screen (has its own mark)"]
+
+# ---------------------------------------------------------------------------
+# 4. Inventory — one entry per icon.
+#    concept: what a 12-year-old should recognise.
+#    sketch: a suggested starting geometry on the 24 grid. Workers may refine it to look better,
+#            but must keep the concept, the rules above and stay inside the live area.
+#    accent: optional shape that may get the accent fill.
+# ---------------------------------------------------------------------------
+inventory:
+
+  rol:
+    - id: leerling-eerste-graad
+      label: Leerling eerste graad
+      concept: "school backpack with 1 dot (grade 1)"
+      family_note: "the three pupil icons share the exact same backpack; only the dots differ"
+      sketch:
+        - 'rect x="6" y="7" width="12" height="14" rx="3"'
+        - 'path d="M10 7V5a2 2 0 0 1 4 0v2"'
+        - 'path d="M9 15h6v3H9z"'
+        - 'circle cx="12" cy="11" r="1" fill="currentColor" stroke="none"'
+      accent: "pocket M9 15h6v3H9z"
+    - id: leerling-tweede-graad
+      label: Leerling tweede graad
+      concept: "same backpack, 2 dots"
+      sketch:
+        - "same as leerling-eerste-graad"
+        - 'dots at (10.5,11) and (13.5,11), r=1'
+    - id: leerling-derde-graad
+      label: Leerling derde graad
+      concept: "same backpack, 3 dots"
+      sketch:
+        - "same as leerling-eerste-graad"
+        - 'dots at (9.5,11), (12,11) and (14.5,11), r=1'
+    - id: nieuwkomer-okan
+      label: Leerling in de onthaalklas
+      concept: "two overlapping speech bubbles (two languages)"
+      sketch:
+        - 'path d="M4 4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-4 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"'
+        - 'path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2l-3-2h-4a2 2 0 0 1-2-2v-1"'
+      accent: "first bubble"
+      avoid: "flags or country symbols"
+    - id: leerkracht-praktijkvak
+      label: Leerkracht praktijkvak
+      concept: "ruler crossed with a pencil (making things)"
+      sketch:
+        - 'path d="M3 17 17 3l4 4L7 21z"'
+        - 'path d="M8 12l1.5 1.5M11 9l1.5 1.5M14 6l1.5 1.5"'
+      note: "a pencil may replace the tick marks if it reads better at 16 px"
+    - id: leerkracht-algemeen-vak
+      label: Leerkracht algemeen vak
+      concept: "whiteboard on an easel"
+      sketch:
+        - 'rect x="3" y="4" width="18" height="11" rx="1"'
+        - 'path d="M8 15l-2 6M16 15l2 6"'
+        - 'path d="M7 8h6M7 11h9"'
+      accent: "board surface"
+    - id: leerlingbegeleider
+      label: Leerlingbegeleider
+      concept: "speech bubble with a heart (a listening conversation)"
+      sketch:
+        - 'path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"'
+        - 'path d="M12 14s-3.5-2-3.5-4.2A1.8 1.8 0 0 1 12 9a1.8 1.8 0 0 1 3.5.8C15.5 12 12 14 12 14z"'
+      accent: "heart"
+    - id: onderhoudsploeg
+      label: Medewerker onderhoudsploeg
+      concept: "wrench"
+      sketch:
+        - 'path d="M15 4a5 5 0 0 0-4.6 6.9L3.5 17.8a1.8 1.8 0 0 0 2.6 2.6l6.9-6.9A5 5 0 0 0 20 9l-3 3-3-1-1-3z"'
+      avoid: "mops or buckets (cleaning is only part of the job)"
+
+  kenmerk:
+    - id: gebruikt-rolstoel
+      label: Gebruikt een rolstoel
+      concept: "a wheelchair as an object, side view, no person in it"
+      sketch:
+        - 'circle cx="10" cy="15" r="5"'
+        - 'path d="M7 3v8h7l3 6h3"'
+        - 'circle cx="19" cy="20" r="1" fill="currentColor" stroke="none"'
+      avoid: "the stick figure of the access symbol (no people)"
+    - id: ziet-wazig
+      label: Ziet wazig
+      concept: "glasses"
+      sketch:
+        - 'circle cx="7" cy="14" r="3.5"'
+        - 'circle cx="17" cy="14" r="3.5"'
+        - 'path d="M10.5 13.5c1-.7 2-.7 3 0"'
+        - 'path d="M3.5 14 2.5 9M20.5 14l1-5"'
+    - id: hoort-minder-goed
+      label: Hoort minder goed
+      concept: "behind-the-ear hearing aid: curved body, thin tube, small round tip"
+      sketch:
+        - 'path d="M13 3a5 5 0 0 1 5 5c0 2.5-1.5 4-3 5l-1 1"'
+        - 'path d="M14 14c-1.5 1-2.5 2.5-2.5 4.5"'
+        - 'circle cx="11.5" cy="20" r="1.5"'
+      note: "hardest icon; may need several tries. It must not look like an ear or a question mark."
+    - id: snel-overprikkeld
+      label: Snel overprikkeld
+      concept: "jagged sound wave / pulse that spikes (too many stimuli)"
+      sketch:
+        - 'polyline points="2,12 6,12 8,6 11,18 14,8 16,14 18,12 22,12"'
+    - id: leest-traag
+      label: Leest traag
+      concept: "page with a folded corner and wavy lines (text that is hard to read)"
+      sketch:
+        - 'path d="M6 3h9l4 4v14H6z"'
+        - 'path d="M15 3v4h4"'
+        - 'path d="M9 12c1-.6 2 .6 3 0s2 .6 3 0M9 16c1-.6 2 .6 3 0s2 .6 3 0"'
+      accent: "page body"
+    - id: woont-ver
+      label: Woont ver van school
+      concept: "bus, front view"
+      sketch:
+        - 'path d="M5 3h14a2 2 0 0 1 2 2v12H3V5a2 2 0 0 1 2-2z"'
+        - 'path d="M3 10h18"'
+        - 'circle cx="7" cy="19.5" r="1.5"'
+        - 'circle cx="17" cy="19.5" r="1.5"'
+      accent: "windscreen area above y=10"
+    - id: nieuw-op-school
+      label: Is nieuw op school
+      concept: "signpost with two arrows (finding your way)"
+      sketch:
+        - 'path d="M12 3v18"'
+        - 'path d="M5 6h10l2 2-2 2H5z"'
+        - 'path d="M19 12H9l-2 2 2 2h10z"'
+    - id: zorgt-thuis-voor-iemand
+      label: Zorgt thuis voor iemand
+      concept: "house with a small heart inside"
+      sketch:
+        - 'path d="M3 11 12 4l9 7"'
+        - 'path d="M5 10v10h14V10"'
+        - 'path d="M12 17s-2.5-1.4-2.5-3a1.3 1.3 0 0 1 2.5-.6 1.3 1.3 0 0 1 2.5.6c0 1.6-2.5 3-2.5 3z"'
+      accent: "heart"
+    - id: doet-aan-topsport
+      label: Doet aan topsport
+      concept: "sports bag (duffel) with handles"
+      sketch:
+        - 'path d="M4 9h16l-1 11H5z"'
+        - 'path d="M9 9V7a3 3 0 0 1 6 0v2"'
+        - 'path d="M4.5 14h15"'
+    - id: moet-veel-bewegen
+      label: Moet veel bewegen
+      concept: "sneaker with two speed lines"
+      sketch:
+        - 'path d="M5 17h16v-1.5c0-1.4-1-2.4-2.4-2.7L14 12l-2-4H7l-2 7z"'
+        - 'path d="M2 10h3M2 14h2"'
+        - 'path d="M10 11l1.5-1M12 13l1.5-1"'
+    - id: heeft-diabetes
+      label: Heeft diabetes
+      concept: "glucose meter with a small drop"
+      sketch:
+        - 'rect x="4" y="3" width="12" height="18" rx="2"'
+        - 'rect x="7" y="6" width="6" height="5" rx="1"'
+        - 'path d="M20 13s-2 2.3-2 3.6a2 2 0 0 0 4 0c0-1.3-2-3.6-2-3.6z"'
+      accent: "drop"
+      avoid: "syringes or needles"
+    - id: loopt-met-krukken
+      label: Loopt tijdelijk met krukken
+      concept: "two crutches side by side"
+      sketch:
+        - 'path d="M7 3h4M9 3v18M7.5 11h3"'
+        - 'path d="M13 3h4M15 3v18M13.5 11h3"'
+      note: "a slight lean (crutches angled outward) may read better; keep inside the live area"
+
+  functie:
+    - id: steam
+      label: STEAM
+      concept: "lab flask (Erlenmeyer) with liquid"
+      sketch:
+        - 'path d="M8.5 3h7"'
+        - 'path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"'
+        - 'path d="M7 15h10"'
+      accent: "liquid below y=15"
+    - id: tc
+      label: T&C
+      concept: "open book"
+      sketch:
+        - 'path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2"'
+        - 'path d="M12 6c2-1.5 5-2 8-2v14c-3 0-6 .5-8 2"'
+        - 'path d="M12 6v14"'
+    - id: beeld
+      label: Beeld
+      concept: "painter's palette with three paint dots"
+      sketch:
+        - 'path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.8C21 6 17 3 12 3z"'
+        - 'circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"'
+        - 'circle cx="10" cy="7.5" r="1" fill="currentColor" stroke="none"'
+        - 'circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"'
+    - id: design-thinking
+      label: Design Thinking
+      concept: "cardboard box in isometric view (prototype)"
+      sketch:
+        - 'path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7z"'
+        - 'path d="M3.5 7 12 11.5 20.5 7"'
+        - 'path d="M12 11.5v10"'
+      accent: "top face"
+    - id: studie-studio
+      label: Studie/Studio
+      concept: "headphones (quiet study, recording)"
+      sketch:
+        - 'path d="M4 15v-3a8 8 0 0 1 16 0v3"'
+        - 'path d="M4 14h3v6H5a1 1 0 0 1-1-1z"'
+        - 'path d="M20 14h-3v6h2a1 1 0 0 0 1-1z"'
+    - id: toegankelijk
+      label: Toegankelijk voor iedereen
+      concept: "door with a ramp leading up to it"
+      sketch:
+        - 'path d="M5 21V3h10v18"'
+        - 'circle cx="12.5" cy="12" r="1" fill="currentColor" stroke="none"'
+        - 'path d="M15 21h6l-6-3"'
+        - 'path d="M3 21h2"'
+      avoid: "a wheelchair (that is a kenmerk icon)"
+    - id: open-school
+      label: Open school
+      concept: "key (the room is shared and opened for others)"
+      sketch:
+        - 'circle cx="8" cy="12" r="4"'
+        - 'path d="M12 12h9M18 12v3M21 12v2"'
+    - id: duurzaam
+      label: Duurzaam
+      concept: "leaf with a central vein"
+      sketch:
+        - 'path d="M5 19C5 11 11 5 20 5c0 9-6 15-14 15"'
+        - 'path d="M5 19 14 10"'
+      accent: "leaf body"
+    - id: grote-groep
+      label: Grote groep
+      concept: "three abstract head-and-shoulder shapes"
+      sketch:
+        - 'circle cx="12" cy="7" r="3"'
+        - 'circle cx="5.5" cy="9.5" r="2"'
+        - 'circle cx="18.5" cy="9.5" r="2"'
+        - 'path d="M7 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5"'
+        - 'path d="M2.5 18c0-2.2 1.4-4 3-4.2M21.5 18c0-2.2-1.4-4-3-4.2"'
+      note: "no faces, no features"
+    - id: pauze
+      label: Pauze
+      concept: "plate with a fork beside it"
+      sketch:
+        - 'circle cx="14.5" cy="12" r="6.5"'
+        - 'circle cx="14.5" cy="12" r="3"'
+        - 'path d="M3 3v5a1 1 0 0 0 2 0V3M4 8v13"'
+      accent: "inner circle"
+
+  locatie:
+    - id: ter-zee
+      label: Ter zee
+      concept: "small building on a pontoon above two waves"
+      sketch:
+        - 'path d="M6 12V8l6-4 6 4v4"'
+        - 'path d="M4 12h16"'
+        - 'path d="M2 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"'
+        - 'path d="M2 20c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"'
+    - id: in-de-lucht
+      label: In de lucht
+      concept: "school building with a glass pavilion on the roof"
+      sketch:
+        - 'path d="M3 21h18"'
+        - 'path d="M5 21V12h14v9"'
+        - 'path d="M8 12l4-5 4 5"'
+        - 'path d="M12 7v5"'
+        - 'path d="M9 16h2M13 16h2"'
+      accent: "glass pavilion triangle"
+    - id: ter-land
+      label: Ter land
+      concept: "ground line with an underground tunnel arch and an arrow pointing down"
+      sketch:
+        - 'path d="M2 9h20"'
+        - 'path d="M6 21v-5a6 6 0 0 1 12 0v5"'
+        - 'path d="M12 2v5M9.5 4.5 12 7l2.5-2.5"'
+
+# ---------------------------------------------------------------------------
+# 4b. Director review of the sketches themselves (2026-12-11)
+#     All 33 sketches pass `check-icons.mjs` when built as-is, and were viewed in icons-preview.html.
+#     These read badly and MUST be redesigned by the worker, not copied:
+# ---------------------------------------------------------------------------
+sketch_review:
+  ok_as_starting_point: [leerling-eerste-graad, leerling-tweede-graad, leerling-derde-graad, nieuwkomer-okan, leerkracht-praktijkvak, leerkracht-algemeen-vak, leerlingbegeleider, onderhoudsploeg, gebruikt-rolstoel, ziet-wazig, snel-overprikkeld, leest-traag, woont-ver, nieuw-op-school, zorgt-thuis-voor-iemand, heeft-diabetes, steam, tc, beeld, design-thinking, studie-studio, open-school, duurzaam, grote-groep, pauze, ter-zee, in-de-lucht, ter-land]
+  redesign:
+    hoort-minder-goed: "reads as a question mark / hook. Try a rounded behind-the-ear body (bean shape) with a short tube to a small dome, plus 1-2 small sound arcs; it must be recognisable at 20 px."
+    loopt-met-krukken: "reads as the letters TT. Angle the two crutches outward (bottoms closer together than tops or the reverse), give each a curved arm cuff at the top and a clear hand grip."
+    toegankelijk: "the ramp is too small to notice. Make the ramp longer and lower (for example from x=10 to x=22 at the floor) and the door narrower."
+    doet-aan-topsport: "reads as a basket or briefcase. Make it a duffel bag: rounded ends, a zip line across the top, a strap."
+    moet-veel-bewegen: "the sneaker is too small at 16 px. Enlarge it to fill the 2-22 width and keep only two speed lines."
+
+# ---------------------------------------------------------------------------
+# 5. Work batches — one worker at a time (harness rule), workers do not delegate.
+# ---------------------------------------------------------------------------
+batches:
+  - id: B1
+    name: Functie icons
+    icons: "inventory.functie (10)"
+    why_first: "objects, simplest shapes, sets the family style"
+  - id: B2
+    name: Locatie and Rol icons
+    icons: "inventory.locatie (3) + inventory.rol (8)"
+    depends_on: B1          # match its stroke rhythm and visual weight
+  - id: B3
+    name: Kenmerk icons
+    icons: "inventory.kenmerk (12)"
+    depends_on: B2
+    care: "respectful: objects only, never a person; flag any icon you are unsure about instead of guessing"
+
+worker_packet:                        # paste into each worker task, fill {batch}
+  role: builder
+  model: "worker default from .harness/models.json (claude: claude-sonnet-5-5, low)"
+  allowed_paths: ["persona/icons/{category}/*.svg"]
+  read_only: ["design/icons.yaml", "content/persona-content.json"]
+  steps:
+    - "Read design/icons.yaml sections style, output and inventory entries of batch {batch}."
+    - "If a batch this one depends on exists in persona/icons/, open two of its files to match stroke rhythm and weight."
+    - "Write one SVG per icon from the file_template; start from the sketch, refine only to improve recognisability."
+    - "Run: node design/check-icons.mjs --batch {batch}. Fix every problem it reports. Maximum two fix rounds."
+  stop_when: "the check passes for the batch, or after two failed fix rounds (report what failed)"
+  report: "list of files written, check output, and any icon you doubt (with why), at most 400 words"
+
+review:                               # Director, after each batch
+  - "Open http://localhost:8000/design/icons-preview.html and look at 16, 20, 28 and 32 px on white, tint and navy."
+  - "Check: recognisable for a 12-year-old, same weight as the rest of the family, nothing touches the edge."
+  - "Accept, or send one narrowed retry with the specific icon ids and what to change."
+  - "After all batches: build the sprite and integrate per section 3 (placements)."

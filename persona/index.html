@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  Persona-bouwer — Design Thinking: inleven en begrijpen (prototype, tekst-only)
+  © 2026 Robbe Wulgaert · AI in de Klas · aiindeklas.be
+  Inhoud: ../content/persona-content.json (zie ../content/persona-model.md)
+-->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#001E2D" />
+  <title>Persona-bouwer — Design Thinking</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="persona.css" />
+</head>
+<body>
+  <!-- ===== LAUNCH (skipped by any key, pointer press or drop) ===== -->
+  <div id="launch" class="aik-launch" role="presentation">
+    <div class="aik-launch__content">
+      <div class="dt-mark" aria-hidden="true">
+        <span class="dt-mark__card dt-mark__card--p"></span>
+        <span class="dt-mark__card dt-mark__card--l"></span>
+        <span class="dt-mark__card dt-mark__card--m"></span>
+        <span class="dt-mark__bulb"></span>
+        <span class="dt-mark__spark"></span>
+      </div>
+      <p class="aik-launch__title">Persona-bouwer</p>
+      <p class="aik-launch__caption">Inleven en begrijpen</p>
+    </div>
+    <p class="aik-launch__skip">Druk op een toets of tik om verder te gaan</p>
+  </div>
+  <script>
+    (function(){
+      var el = document.getElementById("launch"), KEY = "dt_persona_launch_seen", seen = false;
+      try { seen = sessionStorage.getItem(KEY) === "1"; } catch(e) {}
+      if (seen || document.visibilityState === "hidden") { el.remove(); return; }
+      try { sessionStorage.setItem(KEY, "1"); } catch(e) {}
+      window.__dtLaunchOpen = true;
+      var closed = false, timer;
+      function close(fast){
+        if (closed) return; closed = true; clearTimeout(timer);
+        ["keydown","pointerdown","drop"].forEach(function(t){ window.removeEventListener(t, onSkip, true); });
+        el.classList.add("is-leaving");
+        window.__dtLaunchOpen = false;
+        document.dispatchEvent(new Event("dt:launch-closed"));
+        setTimeout(function(){ el.remove(); }, fast ? 0 : 240);
+      }
+      function onSkip(e){ e.preventDefault(); e.stopPropagation(); close(true); }
+      ["keydown","pointerdown","drop"].forEach(function(t){ window.addEventListener(t, onSkip, true); });
+      timer = setTimeout(function(){ close(false); }, 1960);
+    })();
+  </script>
+
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <p class="topbar__title">Persona-bouwer</p>
+        <p class="topbar__sub">Design Thinking · inleven en begrijpen</p>
+      </div>
+      <div class="topbar__right">
+        <div id="timerBox" class="timer" hidden>
+          <span class="timer__label">Tijd</span>
+          <span id="timerText" class="timer__text" role="timer" aria-label="Resterende tijd">5:00</span>
+          <span class="timer__bar" aria-hidden="true"><span id="timerFill"></span></span>
+        </div>
+        <button id="btnTeacher" class="button secondary small" type="button">Leerkracht</button>
+      </div>
+    </header>
+
+    <p id="demoBanner" class="demoBanner" hidden>
+      <strong>Demo</strong> — telt niet mee.
+    </p>
+
+    <main id="main" tabindex="-1"></main>
+
+    <footer class="footer">© 2026 Robbe Wulgaert · AI in de Klas · aiindeklas.be</footer>
+  </div>
+
+  <!-- Screen-reader announcements -->
+  <p id="announce" class="sr-only" aria-live="polite"></p>
+
+  <!-- Generate animation (decorative) -->
+  <div id="gen" class="gen" aria-hidden="true" hidden>
+    <div class="gen__stage">
+      <div id="genCards" class="gen__cards"></div>
+      <span class="gen__bulb"></span>
+      <span class="gen__spark"></span>
+    </div>
+    <p class="gen__caption">Je persona komt tot leven…</p>
+  </div>
+
+  <!-- Teacher menu -->
+  <dialog id="dlgTeacher" class="dialog" aria-labelledby="dlgTeacherTitle">
+    <form method="dialog" class="dialog__inner" id="teacherForm">
+      <header class="dialog__head">
+        <h2 id="dlgTeacherTitle">Leerkracht</h2>
+      </header>
+      <div class="dialog__body" id="teacherLocked">
+        <label for="inpPass">Wachtwoord</label>
+        <input id="inpPass" type="password" autocomplete="off" />
+        <p id="passError" class="formError" role="alert"></p>
+      </div>
+      <div class="dialog__body" id="teacherOpen" hidden>
+        <fieldset class="field">
+          <legend>Tijd voor de opdracht</legend>
+          <label for="selMinutes">Minuten bij de start</label>
+          <select id="selMinutes"></select>
+          <p class="hint">Tip: deel de link met <code>?minuten=7</code> om meteen voor de hele klas een andere tijd in te stellen.</p>
+          <div id="extendRow" class="row" hidden>
+            <button type="button" class="button secondary" data-extend="1">+1 minuut</button>
+            <button type="button" class="button secondary" data-extend="2">+2 minuten</button>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Antwoordsleutel</legend>
+          <label class="check"><input id="chkKey" type="checkbox" /> Toon mogelijke behoeften onder de personakaart</label>
+          <p class="hint">Alleen op dit scherm, niet op de afdruk.</p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Opnieuw beginnen</legend>
+          <button type="button" id="btnReset" class="button danger">Wis de persona op dit toestel</button>
+          <p class="hint">De leerling begint dan opnieuw bij het startscherm.</p>
+        </fieldset>
+      </div>
+      <footer class="dialog__foot">
+        <button type="button" id="btnTeacherClose" class="button secondary">Sluiten</button>
+        <button type="button" id="btnUnlock" class="button">Ontgrendel</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="persona.js"></script>
+</body>
+</html>

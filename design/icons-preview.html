@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Icon review sheet for design/icons.yaml. Open via http://localhost:8000/design/icons-preview.html
+     Optional: ?src=<folder relative to this page> to preview another icon folder (default ../persona/icons). -->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iconen — controleblad</title>
+  <style>
+    :root{ --ink:#001E2D; --blue:#006394; --soft:#A4C6D7; --tint:#EEF3F6; --muted:#597280; --line:#C9D6DD; --border:#E1E1E1;
+           font-family:'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:var(--ink); }
+    body{margin:0;background:#F5F7F8;border-top:4px solid #C62606}
+    main{max-width:1200px;margin:0 auto;padding:20px}
+    h1{margin:0 0 4px;font-size:26px} h2{margin:28px 0 10px;font-size:19px}
+    .note{color:var(--muted);margin:0 0 14px;font-size:14px}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;font-size:13px}
+    th{background:var(--tint);font-weight:700}
+    td.name{text-align:left;min-width:190px} td.name small{display:block;color:var(--muted)}
+    .ic{display:inline-grid;place-items:center;color:var(--ink)} .ic svg{display:block}
+    .ic.missing{border:1.5px dashed var(--line);border-radius:4px;color:var(--muted);font-size:10px}
+    .cell-navy{background:var(--ink)} .cell-navy .ic{color:#fff} .cell-tint{background:var(--tint)}
+    .badge{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px}
+    .rolbadge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink);color:var(--ink)}
+    .cell-navy .rolbadge .ic{color:var(--ink)}
+    .grid8{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:8px 8px;background-color:#fff}
+    .zoom .ic{outline:1px solid rgba(198,38,6,.35);outline-offset:0}
+    .status{font-weight:700}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 0}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Iconen — controleblad</h1>
+  <p class="note">Bron: <code id="srcLabel"></code>. Spec: <code>design/icons.yaml</code>. Controle: <code>node design/check-icons.mjs</code>.</p>
+  <p class="legend"><span>Kolom 96 px: rood kader = 24-raster op ware schaal × 4.</span><span>Badges volgen <code>placements</code> in de spec.</span></p>
+  <div id="sheet"></div>
+</main>
+<script>
+  const src = new URLSearchParams(location.search).get("src") || "../persona/icons";
+  document.getElementById("srcLabel").textContent = src;
+  const CATS = [["rol", "rollen"], ["kenmerk", "kenmerken"], ["functie", "functies"], ["locatie", "locaties"]];
+  const BADGE = { rol: { bg: "#EEF3F6", border: "none", c: "#001E2D" }, kenmerk: { bg: "#EEF3F6", border: "none", c: "#006394" },
+                  functie: { bg: "#FFFFFF", border: "1px solid #C9D6DD", c: "#001E2D" }, locatie: { bg: "#FFFFFF", border: "1px solid #C9D6DD", c: "#597280" } };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function icon(svg, size, color){
+    if(!svg) return `<span class="ic missing" style="width:${size}px;height:${size}px">—</span>`;
+    const sized = svg.replace(/width="24" height="24"/, `width="${size}" height="${size}"`).replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
+    return `<span class="ic" style="${color ? `color:${color}` : ""}">${sized}</span>`;
+  }
+  (async () => {
+    const C = await (await fetch("../content/persona-content.json", { cache: "no-cache" })).json();
+    let html = "", total = 0, found = 0;
+    for(const [cat, key] of CATS){
+      const rows = [];
+      for(const it of C[key]){
+        total++;
+        let svg = null;
+        try { const r = await fetch(`${src}/${cat}/${it.id}.svg`, { cache: "no-cache" }); if(r.ok){ svg = (await r.text()).trim(); found++; } } catch(e) {}
+        const b = BADGE[cat];
+        rows.push(`<tr>
+          <td class="name">${esc(it.titel)}<small>${esc(cat)}/${esc(it.id)}</small></td>
+          <td class="status">${svg ? "✓" : "ontbreekt"}</td>
+          <td>${icon(svg, 16)}</td><td>${icon(svg, 20)}</td><td>${icon(svg, 28)}</td><td>${icon(svg, 32)}</td>
+          <td class="cell-tint">${icon(svg, 28)}</td>
+          <td class="cell-navy">${icon(svg, 28)}</td>
+          <td><span class="badge" style="background:${b.bg};border:${b.border}">${icon(svg, 28, b.c)}</span></td>
+          <td class="cell-navy">${cat === "rol" ? `<span class="rolbadge">${icon(svg, 18)}</span>` : ""}</td>
+          <td class="grid8 zoom">${icon(svg, 96)}</td>
+        </tr>`);
+      }
+      html += `<h2>${esc(cat)} (${C[key].length})</h2>
+        <table><thead><tr><th>Element</th><th>Status</th><th>16</th><th>20</th><th>28</th><th>32</th><th>28 op tint</th><th>28 op navy</th><th>Kaartbadge</th><th>Rolbadge</th><th>96 (raster)</th></tr></thead>
+        <tbody>${rows.join("")}</tbody></table>`;
+    }
+    document.getElementById("sheet").innerHTML = `<p class="note"><strong>${found} van ${total}</strong> iconen gevonden.</p>` + html;
+  })();
+</script>
+</body>
+</html>

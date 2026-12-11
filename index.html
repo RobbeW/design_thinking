@@ -8,37 +8,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#5200ff" />
+  <meta name="theme-color" content="#001E2D" />
   <title>Design Thinking — Kaarten Schudden</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
   <style>
+    /* Sint-Lievenscollege brand tokens (brand_motion.md) */
     :root{
-      --brand-purple:#5200ff;
-      --brand-green:#00ff99;
-      --ink:#1A224C;
-      --bg:#ffffff;
-      --panel:#f6f3ff;
-      --line:rgba(26,34,76,.14);
-      --shadow:0 10px 30px rgba(26,34,76,.10);
-      --shadow2:0 6px 18px rgba(26,34,76,.12);
-      --danger:#ff3b30;
+      --brand-primary:#001E2D;
+      --brand-primary-hover:#006394;
+      --brand-accent:#C62606;        /* decoration only: header stripe + launch accent */
+      --brand-accent-soft:#A4C6D7;
+      --brand-tint:#EEF3F6;
+      --bg:#F5F7F8;
+      --card:#FFFFFF;
+      --ink:#001E2D;
+      --muted:#597280;
+      --border:#E1E1E1;
+      --success:#1F6B45;
+      --success-soft:#E6F4EC;
+      --danger:#B3261E;
+      --danger-soft:#FDECEA;
+      --font-sans:'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+      --motion-fast:150ms;
+      --motion-medium:260ms;
+      --motion-slow:520ms;
+      --ease-standard:cubic-bezier(0.2, 0, 0, 1);
+      --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+
+      --float-shadow:0 24px 70px rgba(0,30,45,.22);
     }
 
     *{box-sizing:border-box}
     body{
       margin:0;
-      font-family: Arial, sans-serif;
+      font-family:var(--font-sans);
       background:var(--bg);
       color:var(--ink);
       text-align:center;
       padding:22px 16px 40px;
+      border-top:4px solid var(--brand-accent); /* school-red header stripe, decoration only */
     }
 
     h1{
       margin:10px 0 8px;
-      color:var(--brand-purple);
+      color:var(--brand-primary);
       font-size:clamp(22px,3vw,32px);
-      letter-spacing:.2px;
+      font-weight:750;
+      letter-spacing:-.01em;
     }
 
     .wrap{max-width:1200px;margin:0 auto}
@@ -46,36 +64,37 @@
     .sub{
       max-width:980px;
       margin:0 auto 14px;
-      color:rgba(26,34,76,.78);
-      line-height:1.35;
+      color:var(--muted);
+      line-height:1.4;
       font-size:15px;
     }
+    .sub strong{color:var(--ink)}
 
+    /* Status line: colour is never the only signal, the title says the state */
     .status{
-      display:inline-flex;
+      display:flex;
       align-items:center;
-      gap:10px;
-      padding:10px 12px;
-      border:1px solid var(--line);
-      background:var(--panel);
+      gap:12px;
+      padding:10px 14px;
+      border:1px solid var(--border);
+      background:var(--card);
       border-radius:12px;
-      box-shadow:0 2px 10px rgba(26,34,76,.06);
       margin:6px auto 16px;
       text-align:left;
       max-width:980px;
       width:100%;
     }
     .status strong{color:var(--ink)}
+    .status .statusText{font-size:13px;color:var(--muted);margin-top:2px}
     .status .dot{
       width:10px;height:10px;border-radius:50%;
-      background:var(--brand-green);
-      box-shadow:0 0 0 4px rgba(0,255,153,.15);
+      background:var(--brand-primary-hover);
       flex:0 0 auto;
     }
-    .status.locked .dot{
-      background:var(--danger);
-      box-shadow:0 0 0 4px rgba(255,59,48,.14);
-    }
+    .status.is-success .dot{background:var(--success)}
+    .status.is-danger{border-color:rgba(179,38,30,.35);background:var(--danger-soft)}
+    .status.is-danger .dot{background:var(--danger)}
+    .status.is-danger strong{color:var(--danger)}
 
     .controls{
       display:flex;
@@ -86,39 +105,68 @@
     }
 
     .button{
-      padding:10px 16px;
-      border-radius:10px;
-      border:none;
+      position:relative;
+      min-height:44px;
+      padding:10px 18px;
+      border-radius:12px;
+      border:1px solid var(--brand-primary);
       cursor:pointer;
-      background:var(--brand-purple);
+      background:var(--brand-primary);
       color:#fff;
-      font-weight:800;
+      font-family:inherit;
+      font-weight:700;
       font-size:14px;
-      box-shadow:0 8px 18px rgba(82,0,255,.15);
-      transition:transform .15s, filter .15s, opacity .15s;
+      transition:transform var(--motion-fast) var(--ease-standard),
+                 background-color var(--motion-fast) var(--ease-standard),
+                 border-color var(--motion-fast) var(--ease-standard),
+                 color var(--motion-fast) var(--ease-standard);
     }
-    .button:hover{transform:translateY(-1px); filter:brightness(1.02)}
-    .button:active{transform:translateY(0px); filter:brightness(.98)}
+    .button:hover:not([disabled]){
+      background:var(--brand-primary-hover);
+      border-color:var(--brand-primary-hover);
+      transform:translateY(-1px);
+    }
+    .button:active:not([disabled]){transform:translateY(0)}
+    .button:focus-visible{
+      outline:3px solid var(--brand-primary-hover);
+      outline-offset:3px;
+    }
     .button.secondary{
-      background:#fff;
-      color:var(--brand-purple);
-      border:2px solid var(--brand-purple);
-      box-shadow:0 8px 18px rgba(26,34,76,.08);
+      background:var(--card);
+      color:var(--brand-primary);
+      border-color:#B8C7CF;
     }
-    .button.danger{
-      background:var(--danger);
-      box-shadow:0 8px 18px rgba(255,59,48,.14);
+    .button.secondary:hover:not([disabled]){
+      background:var(--brand-tint);
+      color:var(--brand-primary);
+      border-color:var(--brand-primary-hover);
     }
+    .button.danger{background:var(--danger);border-color:var(--danger)}
+    .button.danger:hover:not([disabled]){background:#8E1E18;border-color:#8E1E18}
     .button[disabled]{
-      opacity:.55;
+      opacity:.45;
       cursor:not-allowed;
-      transform:none;
-      filter:none;
+    }
+    .button.tiny{
+      min-height:36px;
+      min-width:36px;
+      padding:6px 10px;
+      font-size:13px;
+      border-radius:10px;
+    }
+    /* Current step: flat fill plus a straight indicator bar, inset from the corners */
+    .button[aria-current="step"]::after{
+      content:"";
+      position:absolute;
+      left:14px; right:14px; bottom:5px;
+      height:3px;
+      border-radius:2px;
+      background:var(--brand-accent-soft);
     }
 
     .divider{
       height:1px;
-      background:rgba(26,34,76,.10);
+      background:var(--border);
       max-width:980px;
       margin:18px auto;
     }
@@ -139,37 +187,32 @@
       .grid-big{grid-template-columns: 1fr}
     }
     .cardSlot{
-      background:#fff;
-      border:1px solid var(--line);
+      background:var(--card);
+      border:1px solid var(--border);
       border-radius:16px;
       padding:12px 12px 14px;
-      box-shadow:var(--shadow2);
       position:relative;
       overflow:hidden;
       text-align:left;
     }
     .slotTitle{
       display:flex;
-      align-items:center;
+      align-items:baseline;
       justify-content:space-between;
       gap:10px;
       margin:2px 2px 10px;
       padding-bottom:8px;
-      border-bottom:1px solid rgba(26,34,76,.10);
+      border-bottom:1px solid var(--border);
     }
     .slotTitle .label{
-      font-weight:900;
+      font-weight:750;
       color:var(--ink);
-      letter-spacing:.2px;
+      letter-spacing:.02em;
     }
     .slotTitle .tag{
       font-size:12px;
-      padding:5px 9px;
-      border-radius:999px;
-      border:1px solid rgba(82,0,255,.18);
-      background:rgba(82,0,255,.06);
-      color:var(--brand-purple);
-      font-weight:900;
+      font-weight:600;
+      color:var(--muted);
       white-space:nowrap;
     }
     .cardFrame{
@@ -177,11 +220,11 @@
       aspect-ratio: 640 / 896;
       border-radius:12px;
       overflow:hidden;
-      border:2px solid rgba(82,0,255,.22);
-      background:linear-gradient(180deg, rgba(0,255,153,.14), rgba(82,0,255,.06));
+      border:1px solid var(--border);
+      background:var(--brand-tint);
       position:relative;
-      box-shadow:0 10px 30px rgba(26,34,76,.10) inset;
       user-select:none;
+      transition:border-color var(--motion-medium) var(--ease-standard);
     }
     .cardFrame img{
       width:100%;
@@ -191,14 +234,8 @@
       user-select:none;
       -webkit-user-drag:none;
     }
-    .shuffling .cardFrame{
-      border-color:rgba(82,0,255,.38);
-      box-shadow:0 0 0 4px rgba(82,0,255,.10), 0 20px 50px rgba(26,34,76,.12);
-    }
-    .shuffling .cardFrame img{
-      animation: riffle .55s linear infinite;
-      filter:saturate(1.1) contrast(1.05);
-    }
+    .shuffling .cardFrame{border-color:var(--brand-primary-hover)}
+    .shuffling .cardFrame img{animation: riffle .55s linear infinite}
     @keyframes riffle{
       0%   {transform:translateY(0) rotate(-.35deg) scale(1.01)}
       50%  {transform:translateY(-4px) rotate(.35deg) scale(1.02)}
@@ -210,11 +247,10 @@
       max-width:980px;
       margin:0 auto 10px;
       text-align:left;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:14px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
       padding:12px 14px;
-      box-shadow:0 2px 10px rgba(26,34,76,.06);
     }
     .classHeader .row{
       display:flex;
@@ -223,23 +259,13 @@
       align-items:center;
       justify-content:space-between;
     }
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid rgba(82,0,255,.18);
-      background:rgba(82,0,255,.06);
-      color:var(--brand-purple);
-      font-weight:900;
-      font-size:12px;
+    .classHeader .heading{font-weight:750;margin-bottom:4px}
+    .classHeader .meta{font-size:13px;color:var(--muted)}
+    .stageLabel{
+      font-size:13px;
+      font-weight:600;
+      color:var(--brand-primary);
       white-space:nowrap;
-    }
-    .pill .tinyDot{
-      width:8px;height:8px;border-radius:50%;
-      background:var(--brand-green);
-      box-shadow:0 0 0 3px rgba(0,255,153,.15);
     }
 
     .groupGrid{
@@ -251,11 +277,10 @@
     }
 
     .groupCard{
-      background:#fff;
-      border:1px solid var(--line);
+      background:var(--card);
+      border:1px solid var(--border);
       border-radius:16px;
       padding:12px;
-      box-shadow:var(--shadow2);
       text-align:left;
       overflow:hidden;
     }
@@ -266,12 +291,16 @@
       gap:10px;
       margin-bottom:10px;
       padding-bottom:10px;
-      border-bottom:1px solid rgba(26,34,76,.10);
+      border-bottom:1px solid var(--border);
     }
-    .groupName{
-      font-weight:900;
-      letter-spacing:.2px;
+    .groupTopRight{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
     }
+    .groupName{font-weight:750}
     .groupFlags{
       display:flex;
       gap:6px;
@@ -279,19 +308,17 @@
       justify-content:flex-end;
     }
     .flag{
-      font-size:11px;
-      font-weight:900;
-      padding:4px 8px;
-      border-radius:999px;
-      border:1px solid rgba(26,34,76,.14);
-      background:#fff;
-      color:rgba(26,34,76,.78);
+      font-size:12px;
+      font-weight:600;
+      padding:3px 8px;
+      border-radius:8px;
+      background:var(--brand-tint);
+      color:var(--muted);
       white-space:nowrap;
     }
     .flag.warn{
-      border-color:rgba(255,59,48,.22);
-      background:rgba(255,59,48,.06);
-      color:rgba(160,0,0,.92);
+      background:var(--danger-soft);
+      color:var(--danger);
     }
 
     .miniRow{
@@ -300,10 +327,10 @@
       gap:8px;
     }
     .mini{
-      border:1px solid rgba(26,34,76,.12);
-      border-radius:12px;
+      border:1px solid var(--border);
+      border-radius:10px;
       overflow:hidden;
-      background:linear-gradient(180deg, rgba(0,255,153,.10), rgba(82,0,255,.04));
+      background:var(--brand-tint);
       aspect-ratio: 640 / 896;
       position:relative;
     }
@@ -317,14 +344,14 @@
     }
     .miniCap{
       position:absolute;
-      left:8px; top:8px;
-      font-size:11px;
-      font-weight:900;
-      padding:4px 8px;
-      border-radius:999px;
-      background:rgba(255,255,255,.92);
-      border:1px solid rgba(26,34,76,.10);
-      color:rgba(26,34,76,.85);
+      left:6px; top:6px;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:.02em;
+      padding:3px 6px;
+      border-radius:6px;
+      background:rgba(255,255,255,.94);
+      color:var(--ink);
     }
 
     .groupActions{
@@ -334,17 +361,12 @@
       margin-top:12px;
       justify-content:flex-end;
     }
-    .groupActions .button{
-      padding:9px 14px;
-      font-size:13px;
-      font-weight:900;
-    }
 
     /* Modal */
     .overlay{
       position:fixed;
       inset:0;
-      background:rgba(15,18,32,.55);
+      background:rgba(0,30,45,.55);
       display:none;
       align-items:center;
       justify-content:center;
@@ -354,96 +376,112 @@
     .overlay.open{display:flex}
     .modal{
       width:min(760px, 100%);
-      background:#fff;
-      border-radius:18px;
-      border:1px solid rgba(26,34,76,.14);
-      box-shadow:0 24px 70px rgba(0,0,0,.25);
-      overflow:hidden;
+      max-height:calc(100vh - 32px);
+      overflow:auto;
+      background:var(--card);
+      border-radius:16px;
+      border:1px solid var(--border);
+      box-shadow:var(--float-shadow);
       text-align:left;
     }
+    .modal.wide{width:min(1100px, 100%)}
+    .overlay.open .modal{animation: aik-rise var(--motion-medium) var(--ease-out) both}
     .modalHeader{
       padding:16px 18px;
-      background:linear-gradient(90deg, rgba(82,0,255,.10), rgba(0,255,153,.10));
-      border-bottom:1px solid rgba(26,34,76,.12);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
+      background:var(--brand-tint);
+      border-bottom:1px solid var(--border);
     }
     .modalHeader .title{
       margin:0;
-      font-size:16px;
-      font-weight:900;
+      font-size:17px;
+      font-weight:750;
       color:var(--ink);
     }
+    .modalHeader .title:focus{outline:none}
     .modalBody{padding:16px 18px}
-    .modalBody p{margin:0 0 10px; color:rgba(26,34,76,.80); line-height:1.35}
+    .modalBody p{margin:0 0 10px; color:var(--ink); line-height:1.4}
     .modalFooter{
       padding:14px 18px;
-      border-top:1px solid rgba(26,34,76,.12);
+      border-top:1px solid var(--border);
       display:flex;
       gap:10px;
       justify-content:flex-end;
       flex-wrap:wrap;
-      background:#faf9ff;
+      background:var(--bg);
     }
     .fieldRow{
       display:grid;
       grid-template-columns: 1fr;
-      gap:10px;
+      gap:12px;
       margin-top:10px;
     }
     label{
-      font-size:12px;
-      font-weight:900;
-      color:rgba(26,34,76,.82);
+      font-size:13px;
+      font-weight:700;
+      color:var(--ink);
       display:block;
       margin-bottom:6px;
     }
     input{
       width:100%;
       padding:11px 12px;
-      border-radius:12px;
-      border:1px solid rgba(26,34,76,.18);
-      outline:none;
-      font-size:14px;
+      border-radius:10px;
+      border:1px solid #B8C7CF;
+      font-family:inherit;
+      font-size:15px;
+      color:var(--ink);
       background:#fff;
+      user-select:text;
+      -webkit-user-select:text;
     }
-    input:focus{
-      border-color:rgba(82,0,255,.55);
-      box-shadow:0 0 0 4px rgba(82,0,255,.12);
+    input:focus-visible{
+      outline:3px solid var(--brand-primary-hover);
+      outline-offset:1px;
+      border-color:var(--brand-primary-hover);
     }
+    input[aria-invalid="true"]{border-color:var(--danger)}
     .smallNote{
-      font-size:12px;
-      color:rgba(26,34,76,.70);
+      font-size:13px;
+      color:var(--muted);
       margin-top:8px;
+      line-height:1.4;
     }
+    .formError{
+      margin:10px 0 0;
+      padding:8px 12px;
+      border-radius:10px;
+      background:var(--danger-soft);
+      color:var(--danger);
+      font-size:13px;
+      font-weight:600;
+    }
+    .formError:empty{display:none}
 
-    .thumbs{
+    .thumbs, .focusGrid{
       display:grid;
       grid-template-columns: repeat(3, 1fr);
-      gap:10px;
+      gap:12px;
       margin-top:12px;
     }
     @media (max-width: 820px){
-      .thumbs{grid-template-columns:1fr}
+      .thumbs, .focusGrid{grid-template-columns:1fr}
     }
-    .thumb{
-      border:1px solid rgba(26,34,76,.12);
+    .thumb, .focusCard{
+      border:1px solid var(--border);
       border-radius:12px;
       overflow:hidden;
-      background:#fff;
-      box-shadow:0 6px 14px rgba(26,34,76,.10);
+      background:var(--card);
     }
-    .thumb .cap{
+    .thumb .cap, .focusCard .cap{
       padding:8px 10px;
-      font-weight:900;
+      font-weight:700;
       font-size:12px;
-      color:rgba(26,34,76,.82);
-      border-bottom:1px solid rgba(26,34,76,.10);
-      background:rgba(82,0,255,.05);
+      letter-spacing:.02em;
+      color:var(--ink);
+      border-bottom:1px solid var(--border);
+      background:var(--brand-tint);
     }
-    .thumb img{
+    .thumb img, .focusCard img{
       width:100%;
       aspect-ratio: 640 / 896;
       object-fit:cover;
@@ -453,112 +491,204 @@
     footer{
       margin-top:26px;
       font-size:12px;
-      color:rgba(26,34,76,.62);
+      color:var(--muted);
     }
 
     .noSelect, .noSelect *{ user-select:none; -webkit-user-select:none; }
+    .noSelect input{ user-select:text; -webkit-user-select:text; }
 
-    /* Global “busy” overlay (animation-friendly, SEB-proof) */
+    /* Busy overlay with the brand loading line (three pulsing dots) */
     .busy{
       position:fixed;
       inset:0;
       display:none;
-      align-items:center;
+      align-items:flex-end;
       justify-content:center;
       z-index:9998;
-      background:rgba(15,18,32,.25);
-      padding:16px;
+      padding:16px 16px 28px;
+      pointer-events:auto;
     }
     .busy.open{display:flex}
     .busyBox{
-      background:#fff;
-      border:1px solid rgba(26,34,76,.14);
-      border-radius:16px;
-      box-shadow:0 24px 70px rgba(0,0,0,.20);
-      padding:14px 16px;
-      width:min(520px, 100%);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      box-shadow:var(--float-shadow);
+      padding:12px 16px;
+      width:min(460px, 100%);
       text-align:left;
-      display:flex;
-      align-items:flex-start;
-      gap:12px;
+      animation: aik-rise var(--motion-medium) var(--ease-out) both;
     }
-    .spinner{
-      width:18px;height:18px;
+    .busyBox .t1{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+    .busyBox .t2{font-size:13px;color:var(--muted);line-height:1.3;margin-top:4px}
+
+    /* ===== Brand motion patterns (copied from the harness brand.css, app-owned) ===== */
+    .aik-loader__dots { display:inline-flex; gap:4px; }
+    .aik-loader__dots i { width:7px; height:7px; border-radius:50%; background:var(--brand-primary); animation: aik-dot-pulse 900ms var(--ease-standard) infinite; }
+    .aik-loader__dots i:nth-child(2) { animation-delay:120ms; }
+    .aik-loader__dots i:nth-child(3) { animation-delay:240ms; }
+    .aik-reveal { animation: aik-rise var(--motion-medium) var(--ease-out) both; }
+
+    /* Launch panel */
+    .aik-launch{
+      position:fixed;
+      inset:0;
+      z-index:10000;
+      display:grid;
+      place-items:center;
+      padding:1.5rem;
+      color:#fff;
+      background:radial-gradient(ellipse at 50% 33%, rgba(164,198,215,.18), transparent 64%), var(--brand-primary);
+      transition:opacity 240ms var(--ease-standard);
+      cursor:pointer;
+    }
+    .aik-launch.is-leaving{opacity:0;pointer-events:none}
+    .aik-launch__content{display:grid;justify-items:center;gap:.5rem;text-align:center}
+    .aik-launch__title, .aik-launch__caption{margin:0;animation: aik-rise var(--motion-slow) 340ms var(--ease-out) both}
+    .aik-launch__title{font-size:clamp(1.85rem, 6vw, 2.6rem);font-weight:750;letter-spacing:-.01em}
+    .aik-launch__caption{color:var(--brand-accent-soft);animation-delay:460ms}
+    .aik-launch__skip{
+      position:absolute;
+      bottom:1.5rem; left:0; right:0;
+      margin:0;
+      font-size:13px;
+      color:rgba(255,255,255,.72);
+      animation: aik-fade var(--motion-slow) 700ms var(--ease-standard) both;
+    }
+
+    /* Launch mark — "ideas combine": three cards stack, a lightbulb pops in, red accent */
+    .dt-mark{position:relative;width:8.5rem;height:8.5rem;margin-bottom:.75rem}
+    .dt-mark__card{
+      position:absolute;
+      bottom:0;
+      width:2.7rem;
+      height:3.6rem;
+      border-radius:.5rem;
+      border:2px solid var(--brand-primary);
+      animation: dt-deal 400ms var(--ease-out) both;
+    }
+    .dt-mark__card--p{left:1.05rem; background:var(--brand-accent-soft);   transform:rotate(-14deg);          animation-delay:120ms;--r:-14deg;--x:-14px}
+    .dt-mark__card--l{left:2.9rem;  background:#FFFFFF;                    transform:translateY(-6px);         animation-delay:250ms;--r:0deg;--x:0px}
+    .dt-mark__card--m{left:4.75rem; background:var(--brand-primary-hover); transform:rotate(14deg);           animation-delay:380ms;--r:14deg;--x:14px}
+    .dt-mark__bulb{
+      position:absolute;
+      left:50%; top:0;
+      width:2.6rem; height:2.6rem;
+      margin-left:-1.3rem;
       border-radius:50%;
-      border:3px solid rgba(82,0,255,.18);
-      border-top-color:rgba(82,0,255,.85);
-      animation: spin .9s linear infinite;
-      margin-top:2px;
-      flex:0 0 auto;
+      background:#FFFFFF;
+      box-shadow:0 0 0 .4rem rgba(164,198,215,.22), 0 0 1.6rem .4rem rgba(255,255,255,.18);
+      animation: dt-pop 420ms 560ms var(--ease-out) both;
     }
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .busyBox .t1{font-weight:900;color:var(--ink);margin-bottom:2px}
-    .busyBox .t2{font-size:12px;color:rgba(26,34,76,.74);line-height:1.3}
-      
-    /* Small button variant */
-.button.tiny{
-  padding:7px 10px;
-  font-size:12px;
-  font-weight:900;
-  border-radius:10px;
-}
+    .dt-mark__bulb::after{ /* bulb base */
+      content:"";
+      position:absolute;
+      left:50%; bottom:-.7rem;
+      width:1.1rem; height:.75rem;
+      margin-left:-.55rem;
+      border-radius:.1rem .1rem .35rem .35rem;
+      background:repeating-linear-gradient(180deg, var(--brand-accent-soft) 0 .2rem, #7FA7BC .2rem .3rem);
+    }
+    .dt-mark__spark{
+      position:absolute;
+      left:calc(50% + 1.45rem); top:-.2rem;
+      width:.75rem; height:.75rem;
+      border-radius:50%;
+      background:var(--brand-accent);
+      animation: dt-pop 400ms 820ms var(--ease-out) both;
+    }
 
-/* Pop-in animation for modals (applies to all overlays) */
-.overlay.open .modal{
-  animation: popIn .16s ease-out;
-}
-@keyframes popIn{
-  from{ transform:translateY(10px) scale(.985); opacity:.0; }
-  to  { transform:translateY(0)    scale(1);     opacity:1;  }
-}
+    @keyframes dt-deal{
+      from{opacity:0; transform:translate(var(--x), 28px) rotate(0deg)}
+      to  {opacity:1; transform:translate(0, 0) rotate(var(--r))}
+    }
+    .dt-mark__card--l{animation-name:dt-deal-mid}
+    @keyframes dt-deal-mid{
+      from{opacity:0; transform:translateY(28px)}
+      to  {opacity:1; transform:translateY(-6px)}
+    }
+    @keyframes dt-pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+    @keyframes aik-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes aik-fade{from{opacity:0}to{opacity:1}}
+    @keyframes aik-dot-pulse{0%,100%{transform:scale(.6);opacity:.52}50%{transform:scale(1);opacity:1}}
+    @keyframes aik-pulse{0%,100%{opacity:.65}50%{opacity:1}}
 
-/* Group focus modal layout */
-.focusGrid{
-  display:grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap:12px;
-  margin-top:12px;
-}
-@media (max-width: 820px){
-  .focusGrid{ grid-template-columns: 1fr; }
-}
-.focusCard{
-  border:1px solid rgba(26,34,76,.12);
-  border-radius:14px;
-  overflow:hidden;
-  background:linear-gradient(180deg, rgba(0,255,153,.10), rgba(82,0,255,.04));
-  box-shadow:0 6px 14px rgba(26,34,76,.10);
-}
-.focusCard .cap{
-  padding:8px 10px;
-  font-weight:900;
-  font-size:12px;
-  color:rgba(26,34,76,.82);
-  border-bottom:1px solid rgba(26,34,76,.10);
-  background:rgba(82,0,255,.05);
-}
-.focusCard img{
-  width:100%;
-  aspect-ratio: 640 / 896;
-  object-fit:cover;
-  display:block;
-}
-
+    /* Reduced motion: same timing and sequence, fades instead of movement and scaling */
+    @media (prefers-reduced-motion: reduce){
+      .button{transition:background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)}
+      .button:hover:not([disabled]){transform:none}
+      .shuffling .cardFrame img{animation:none}
+      .overlay.open .modal, .busyBox, .aik-reveal,
+      .aik-launch__title, .aik-launch__caption,
+      .dt-mark__bulb, .dt-mark__spark{animation-name:aik-fade}
+      .dt-mark__card, .dt-mark__card--l{animation-name:aik-fade}
+      .aik-loader__dots i{animation-name:aik-pulse}
+    }
   </style>
 </head>
 
 <body class="noSelect">
-  <div class="wrap">
-    <h1>Design Thinking — Kaarten Schudden</h1>
-    <div class="sub">
-      <strong>Je trekt kaarten in vaste volgorde: PERSONA → LOCATIE → MODIFIER</strong>.
+  <!-- ===== LAUNCH (skipped by any key, pointer press or drop) ===== -->
+  <div id="launch" class="aik-launch" role="presentation">
+    <div class="aik-launch__content">
+      <div class="dt-mark" aria-hidden="true">
+        <span class="dt-mark__card dt-mark__card--p"></span>
+        <span class="dt-mark__card dt-mark__card--l"></span>
+        <span class="dt-mark__card dt-mark__card--m"></span>
+        <span class="dt-mark__bulb"></span>
+        <span class="dt-mark__spark"></span>
+      </div>
+      <p class="aik-launch__title">Design Thinking</p>
+      <p class="aik-launch__caption">Persona · Locatie · Modifier</p>
     </div>
+    <p class="aik-launch__skip">Druk op een toets of tik om verder te gaan</p>
+  </div>
+  <script>
+    /* Launch: runs before the app script so the page never flashes behind it. */
+    (function(){
+      var el = document.getElementById("launch");
+      var KEY = "dt_launch_seen";
+      var seen = false;
+      try { seen = sessionStorage.getItem(KEY) === "1"; } catch(e) {}
+      if (seen || document.visibilityState === "hidden") { el.remove(); window.__dtLaunchDone = true; return; }
+      try { sessionStorage.setItem(KEY, "1"); } catch(e) {}
+      window.__dtLaunchOpen = true;
+      var closed = false, timer;
+      function close(fast){
+        if (closed) return;
+        closed = true;
+        clearTimeout(timer);
+        window.removeEventListener("keydown", onSkip, true);
+        window.removeEventListener("pointerdown", onSkip, true);
+        window.removeEventListener("drop", onSkip, true);
+        el.classList.add("is-leaving");
+        window.__dtLaunchOpen = false;
+        document.dispatchEvent(new Event("dt:launch-closed"));
+        setTimeout(function(){ el.remove(); window.__dtLaunchDone = true; }, fast ? 0 : 240);
+      }
+      function onSkip(e){ e.preventDefault(); e.stopPropagation(); close(true); }
+      window.addEventListener("keydown", onSkip, true);
+      window.addEventListener("pointerdown", onSkip, true);
+      window.addEventListener("drop", onSkip, true);
+      /* Hold until the title has settled (~860 ms) plus ~1.1 s, then fade out in 240 ms. */
+      timer = setTimeout(function(){ close(false); }, 1960);
+    })();
+  </script>
 
-    <div id="statusBar" class="status">
+  <div class="wrap" id="app">
+    <header>
+      <h1>Design Thinking — Kaarten Schudden</h1>
+      <div class="sub">
+        <strong>Je trekt kaarten in vaste volgorde: PERSONA → LOCATIE → MODIFIER</strong>.
+      </div>
+    </header>
+
+    <main>
+    <div id="statusBar" class="status" role="status" aria-live="polite">
       <span class="dot" aria-hidden="true"></span>
       <div>
         <div><strong id="statusTitle">Klaar</strong></div>
-        <div id="statusText" style="font-size:12px;color:rgba(26,34,76,.74);margin-top:2px;">Selecteer een modus.</div>
+        <div id="statusText" class="statusText">Selecteer een modus.</div>
       </div>
     </div>
 
@@ -572,14 +702,15 @@
 
       <div class="divider"></div>
 
-      <div class="sub" style="max-width:980px;">
-          <strong>Start jouw uitleg in de klas met de demomodus. Daarna ga je naar de klasmodus.</strong> 
+      <div class="sub">
+          <strong>Start jouw uitleg in de klas met de demomodus. Daarna ga je naar de klasmodus.</strong>
       </div>
     </section>
 
     <!-- ===== VIEW: DEMO ===== -->
     <section id="view-demo" class="view" aria-label="Demo">
       <div class="controls">
+        <button id="demoToMenu" class="button secondary">← Menu</button>
         <button id="demoDrawPersona" class="button">1) Trek persona</button>
         <button id="demoDrawLocatie" class="button secondary">2) Trek locatie</button>
         <button id="demoDrawModifier" class="button secondary">3) Trek modifier</button>
@@ -619,6 +750,7 @@
     <!-- ===== VIEW: CLASS ===== -->
     <section id="view-class" class="view" aria-label="Klasmodus">
       <div class="controls">
+        <button id="classToMenu" class="button secondary">← Menu</button>
         <button id="classSetup" class="button">Klas instellen</button>
 
         <button id="classDrawPersona" class="button secondary" disabled>Trek persona’s</button>
@@ -627,18 +759,20 @@
         <button id="classReset" class="button secondary" disabled>Nieuwe klas (wachtwoord)</button>
       </div>
 
-      <div id="classHeader" class="classHeader" style="display:none;">
+      <div id="classHeader" class="classHeader" hidden>
         <div class="row">
           <div>
-            <div style="font-weight:900;margin-bottom:4px;">Klasoverzicht</div>
-            <div style="font-size:12px;color:rgba(26,34,76,.74);" id="classMeta"></div>
+            <h2 class="heading" style="font-size:16px;margin:0 0 4px;">Klasoverzicht</h2>
+            <div class="meta" id="classMeta"></div>
           </div>
-          <div class="pill"><span class="tinyDot"></span><span id="classStagePill">Stage: —</span></div>
+          <div class="stageLabel" id="classStagePill">Fase: —</div>
         </div>
       </div>
 
       <div id="groupGrid" class="groupGrid" aria-live="polite"></div>
     </section>
+
+    </main>
 
     <footer>
       © 2026 Robbe Wulgaert · AI in de Klas · aiindeklas.be
@@ -646,13 +780,10 @@
   </div>
 
   <!-- ===== BUSY OVERLAY ===== -->
-  <div id="busy" class="busy" aria-hidden="true">
-    <div class="busyBox">
-      <div class="spinner" aria-hidden="true"></div>
-      <div>
-        <div class="t1" id="busyTitle">Bezig…</div>
-        <div class="t2" id="busyText">Even wachten.</div>
-      </div>
+  <div id="busy" class="busy">
+    <div class="busyBox" role="status" aria-live="polite">
+      <div class="t1"><span class="aik-loader__dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="busyTitle">Bezig…</span></div>
+      <div class="t2" id="busyText">Even wachten.</div>
     </div>
   </div>
 
@@ -660,7 +791,7 @@
   <div id="modalIntro" class="overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
     <div class="modal">
       <div class="modalHeader">
-        <h2 class="title" id="introTitle">Wat gaat er gebeuren?</h2>
+        <h2 class="title" tabindex="-1" id="introTitle">Wat gaat er gebeuren?</h2>
       </div>
       <div class="modalBody">
         <p><strong>Stap 1 — PERSONA</strong>: voor wie ontwerp je?</p>
@@ -679,7 +810,7 @@
   <div id="modalClassSetup" class="overlay" role="dialog" aria-modal="true" aria-labelledby="classSetupTitle">
     <div class="modal">
       <div class="modalHeader">
-        <h2 class="title" id="classSetupTitle">Klas instellen</h2>
+        <h2 class="title" tabindex="-1" id="classSetupTitle">Klas instellen</h2>
       </div>
       <div class="modalBody">
         <p>Vul de klasnaam in en het aantal groepen (per groep = een duo).</p>
@@ -691,9 +822,10 @@
           <div>
             <label for="inpGroupCount">Aantal groepen</label>
             <input id="inpGroupCount" type="number" min="1" max="50" inputmode="numeric" />
-            <div class="smallNote">De tool verdeelt kaarten met limieten per kaart. Als je te veel groepen hebt, kan overschrijding nodig zijn.</div>
+            <div class="smallNote" id="groupCountHint">De tool verdeelt kaarten met limieten per kaart. Als je te veel groepen hebt, kan overschrijding nodig zijn.</div>
           </div>
         </div>
+        <p class="formError" id="classSetupError" role="alert"></p>
       </div>
       <div class="modalFooter">
         <button id="classSetupCancel" class="button secondary">Annuleer</button>
@@ -706,7 +838,7 @@
   <div id="modalPass" class="overlay" role="dialog" aria-modal="true" aria-labelledby="passTitle">
     <div class="modal">
       <div class="modalHeader">
-        <h2 class="title" id="passTitle">Wachtwoord vereist</h2>
+        <h2 class="title" tabindex="-1" id="passTitle">Wachtwoord vereist</h2>
       </div>
       <div class="modalBody">
         <p id="passText">Voer het wachtwoord in.</p>
@@ -716,6 +848,7 @@
             <input id="inpPass" type="password" autocomplete="off" />
           </div>
         </div>
+        <p class="formError" id="passError" role="alert"></p>
       </div>
       <div class="modalFooter">
         <button id="passCancel" class="button secondary">Annuleer</button>
@@ -728,7 +861,7 @@
   <div id="modalDownload" class="overlay" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
     <div class="modal">
       <div class="modalHeader">
-        <h2 class="title" id="dlTitle">Download kaarten (PNG)</h2>
+        <h2 class="title" tabindex="-1" id="dlTitle">Download kaarten (PNG)</h2>
       </div>
       <div class="modalBody">
         <p id="dlDesc">Je downloadt je 3 gekozen kaarten als PNG-bestanden.</p>
@@ -758,9 +891,9 @@
     
 <!-- ===== MODAL: GROUP FOCUS ===== -->
 <div id="modalGroupFocus" class="overlay" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
-  <div class="modal" style="width:min(1100px, 100%);">
+  <div class="modal wide">
     <div class="modalHeader">
-      <h2 class="title" id="focusTitle">Groep — kaarten</h2>
+      <h2 class="title" tabindex="-1" id="focusTitle">Groep — kaarten</h2>
     </div>
     <div class="modalBody">
       <p id="focusSub" style="margin-bottom:6px;">Vergrote weergave van de kaarten voor deze groep.</p>
@@ -799,7 +932,7 @@
       svgFolder: "./SVG/",
 
       decks: {
-        persona:  { prefix: "PERSONA",  count: 5,  cap: 3 },
+        persona:  { prefix: "PERSONA",  count: 4,  cap: 3 },
         locatie:  { prefix: "LOCATIE",  count: 3,  cap: 5 },
         modifier: { prefix: "MODIFIER", count: 10, cap: 3 }
       }
@@ -855,35 +988,94 @@
        ========================= */
     const $ = (id) => document.getElementById(id);
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* Background is inert while the launch, a dialog or the busy line is showing. */
+    const modalStack = []; // [{id, returnFocus}]
+    let isBusy = false;
+
+    function syncInert(){
+      const launchOpen = !!window.__dtLaunchOpen;
+      const topModal = modalStack.length ? modalStack[modalStack.length - 1].id : null;
+      $("app").inert = launchOpen || !!topModal || isBusy;
+      $("app").setAttribute("aria-busy", isBusy ? "true" : "false");
+      for(const ov of document.querySelectorAll(".overlay")){
+        ov.inert = launchOpen || (ov.id !== topModal);
+      }
+    }
+
+    function focusInModal(id){
+      if(window.__dtLaunchOpen) return; // focus is placed when the launch closes
+      const root = $(id);
+      const target = root.querySelector("input:not([disabled])")
+                  || root.querySelector(".modalFooter .button:not(.secondary):not([disabled])")
+                  || root.querySelector(".title");
+      if(target) target.focus();
+    }
+
     function openModal(id){
-      $(id).classList.add("open");
-      const input = $(id).querySelector("input");
-      if(input) setTimeout(() => input.focus(), 0);
+      if(!$(id).classList.contains("open")){
+        const ret = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+        modalStack.push({ id, returnFocus: ret });
+        $(id).classList.add("open");
+      }
+      syncInert();
+      setTimeout(() => focusInModal(id), 0);
     }
     function closeModal(id){
+      if(!$(id).classList.contains("open")) return;
       $(id).classList.remove("open");
+      const i = modalStack.findIndex(m => m.id === id);
+      const entry = i >= 0 ? modalStack.splice(i, 1)[0] : null;
+      syncInert();
+      // Restore focus to the opener when it is still usable, otherwise to the main heading area.
+      const ret = entry && entry.returnFocus;
+      if(modalStack.length){
+        focusInModal(modalStack[modalStack.length - 1].id);
+      } else if(ret && document.contains(ret) && !ret.disabled && ret.offsetParent !== null){
+        ret.focus();
+      } else {
+        (document.querySelector('.view.active [aria-current="step"]:not([disabled])')
+          || document.querySelector(".view.active .button:not([disabled])"))?.focus();
+      }
     }
 
     function setBusy(open, title, text){
-      const el = $("busy");
-      el.classList.toggle("open", !!open);
+      isBusy = !!open;
+      $("busy").classList.toggle("open", isBusy);
       $("busyTitle").textContent = title || "Bezig…";
       $("busyText").textContent = text || "Even wachten.";
+      syncInert();
     }
 
-    function setStatus(locked, title, text){
+    /* tone: "info" | "success" | "danger" — the title always states the state in words. */
+    function setStatus(tone, title, text){
       const bar = $("statusBar");
-      bar.classList.toggle("locked", !!locked);
+      bar.classList.toggle("is-success", tone === "success");
+      bar.classList.toggle("is-danger", tone === "danger");
       $("statusTitle").textContent = title || "";
       $("statusText").textContent = text || "";
     }
 
+    let currentView = null;
     function showView(mode){
-      const views = ["view-menu","view-demo","view-class"];
-      for(const v of views) $(v).classList.remove("active");
-      if(mode === "demo") $("view-demo").classList.add("active");
-      else if(mode === "class") $("view-class").classList.add("active");
-      else $("view-menu").classList.add("active");
+      const id = mode === "demo" ? "view-demo" : mode === "class" ? "view-class" : "view-menu";
+      for(const v of ["view-menu","view-demo","view-class"]) $(v).classList.toggle("active", v === id);
+      if(currentView !== null && currentView !== id){
+        const el = $(id);
+        el.classList.remove("aik-reveal");
+        void el.offsetWidth; // restart the reveal animation
+        el.classList.add("aik-reveal");
+        // The control that switched views may now be hidden: move focus to the new view's first action.
+        setTimeout(() => {
+          if(window.__dtLaunchOpen || modalStack.length) return;
+          const a = document.activeElement;
+          if(!a || a === document.body || a.offsetParent === null){
+            (el.querySelector('[aria-current="step"]:not([disabled])') || el.querySelector(".button:not([disabled])"))?.focus();
+          }
+        }, 0);
+      }
+      currentView = id;
     }
 
     function isFileMode(){
@@ -987,14 +1179,22 @@
     /* =========================
        Animation utilities
        ========================= */
+    /* Swap interval for the shuffle: ~9 swaps/s normally, at most ~3/s with reduced motion
+       (keeps the same duration without rapid flashing). */
+    function swapInterval(){ return reducedMotion.matches ? 330 : 110; }
+
     async function animateSlot(deckId, slotEl, imgEl, durationMs){
       slotEl.classList.add("shuffling");
       const start = performance.now();
       let raf = null;
+      let last = -Infinity;
 
       const tick = () => {
         const t = performance.now() - start;
-        imgEl.src = filePath(deckId, pickRandomIndex(deckId));
+        if(t - last >= swapInterval()){
+          imgEl.src = filePath(deckId, pickRandomIndex(deckId));
+          last = t;
+        }
         if(t < durationMs) raf = requestAnimationFrame(tick);
       };
 
@@ -1007,12 +1207,16 @@
     async function animateGroupThumbs(deckId, groupIds, durationMs){
       const start = performance.now();
       let raf = null;
+      let last = -Infinity;
 
       const tick = () => {
         const t = performance.now() - start;
-        for(const gid of groupIds){
-          const img = document.querySelector(`[data-group="${gid}"][data-deck="${deckId}"]`);
-          if(img) img.src = filePath(deckId, pickRandomIndex(deckId));
+        if(t - last >= swapInterval()){
+          for(const gid of groupIds){
+            const img = document.querySelector(`[data-group="${gid}"][data-deck="${deckId}"]`);
+            if(img) img.src = filePath(deckId, pickRandomIndex(deckId));
+          }
+          last = t;
         }
         if(t < durationMs) raf = requestAnimationFrame(tick);
       };
@@ -1032,7 +1236,7 @@
     }
 
     async function demoDraw(deckId){
-      if(state.demo.locked) return;
+      if(isBusy || state.demo.locked) return;
 
       const stage = state.demo.stage;
       const expected = stage; // persona|locatie|modifier
@@ -1057,6 +1261,8 @@
       saveState();
       setBusy(false);
       render();
+      const next = $(`demoDraw${state.demo.stage.charAt(0).toUpperCase()}${state.demo.stage.slice(1)}`);
+      (next && !next.disabled ? next : (!$("demoDownload").disabled ? $("demoDownload") : null))?.focus();
     }
 
     /* =========================
@@ -1086,7 +1292,7 @@
 
     async function classBatchDraw(deckId){
       const cs = state.classSession;
-      if(!cs) return;
+      if(isBusy || !cs) return;
 
       const stage = cs.stage;
       const stageAllowed =
@@ -1118,6 +1324,9 @@
       saveState();
       setBusy(false);
       render();
+      const nextBtn = { persona_done: "classDrawLocatie", locatie_done: "classDrawModifier" }[cs.stage];
+      if(nextBtn) $(nextBtn).focus();
+      else $("groupGrid").querySelector(".button:not([disabled])")?.focus();
     }
 
     function classResetNoPass(){
@@ -1378,7 +1587,7 @@ function openGroupFocus(groupId){
   focusGroupId = groupId;
 
   $("focusTitle").textContent = `Groep ${groupId} — kaarten`;
-  $("focusSub").textContent = `Klas: ${cs.className} · Stage: ${STAGE_LABELS[cs.stage] || cs.stage}`;
+  $("focusSub").textContent = `Klas: ${cs.className} · Fase: ${STAGE_LABELS[cs.stage] || cs.stage}`;
 
   const p = g.picks.persona ? g.picks.persona.src : filePath("persona", 1);
   const l = g.picks.locatie ? g.picks.locatie.src : filePath("locatie", 1);
@@ -1411,19 +1620,25 @@ function openGroupFocus(groupId){
       pendingPassAction = { text, run: onOk };
       $("passText").textContent = text;
       $("inpPass").value = "";
+      $("passError").textContent = "";
+      $("inpPass").removeAttribute("aria-invalid");
       openModal("modalPass");
     }
 
     function handlePasswordOk(){
       const pass = $("inpPass").value || "";
       $("inpPass").value = "";
-      closeModal("modalPass");
 
       if(pass !== CONFIG.password){
-        setStatus(true, "Wachtwoord fout", "Actie geweigerd.");
-        pendingPassAction = null;
+        $("passError").textContent = "Wachtwoord fout. Probeer opnieuw of kies Annuleer.";
+        $("inpPass").setAttribute("aria-invalid", "true");
+        $("inpPass").focus();
         return;
       }
+
+      $("passError").textContent = "";
+      $("inpPass").removeAttribute("aria-invalid");
+      closeModal("modalPass");
 
       const action = pendingPassAction;
       pendingPassAction = null;
@@ -1447,7 +1662,7 @@ function openGroupFocus(groupId){
       if(state.mode === "menu"){
         const fileMode = isFileMode();
         const msg = fileMode ? "Let op: PNG-export werkt enkel via http(s)." : "Selecteer demo of klasmodus.";
-        setStatus(false, "Menu", msg);
+        setStatus("info", "Menu", msg);
       }
 
       // Demo view
@@ -1468,15 +1683,21 @@ function openGroupFocus(groupId){
         $("demoDownload").disabled = !done;
         $("demoToClass").disabled = !done;
 
+        for(const [deck, btnId] of [["persona","demoDrawPersona"],["locatie","demoDrawLocatie"],["modifier","demoDrawModifier"]]){
+          const current = !d.locked && stage === deck;
+          $(btnId).classList.toggle("secondary", !current);
+          if(current) $(btnId).setAttribute("aria-current", "step"); else $(btnId).removeAttribute("aria-current");
+        }
+
         if(d.locked){
-          setStatus(true, "Demo klaar", "Resultaat staat vast. Download of ga naar klasmodus.");
+          setStatus("success", "Demo klaar", "Resultaat staat vast. Download of ga naar klasmodus.");
         } else {
           const step = stage === "persona" ? "Stap 1: trek een PERSONA."
                     : stage === "locatie" ? "Stap 2: trek een LOCATIE."
                     : stage === "modifier" ? "Stap 3: trek een MODIFIER."
                     : "Demo.";
           const fileMode = isFileMode() ? " PNG-export enkel via http(s)." : "";
-          setStatus(false, "Demo", step + fileMode);
+          setStatus("info", "Demo", step + fileMode);
         }
       }
 
@@ -1484,26 +1705,33 @@ function openGroupFocus(groupId){
       if(state.mode === "class"){
         const cs = state.classSession;
 
-        $("classHeader").style.display = cs ? "block" : "none";
+        $("classHeader").hidden = !cs;
         $("classReset").disabled = !cs;
 
         if(!cs){
-          setStatus(false, "Klasmodus", "Klik ‘Klas instellen’ om te starten.");
-          $("classDrawPersona").disabled = true;
-          $("classDrawLocatie").disabled = true;
-          $("classDrawModifier").disabled = true;
+          setStatus("info", "Klasmodus", "Klik ‘Klas instellen’ om te starten.");
+          $("classSetup").classList.remove("secondary");
+          for(const id of ["classDrawPersona","classDrawLocatie","classDrawModifier"]){
+            $(id).disabled = true;
+            $(id).classList.add("secondary");
+            $(id).removeAttribute("aria-current");
+          }
           $("groupGrid").innerHTML = "";
           return;
         }
 
         // stage pill
         $("classMeta").textContent = `Klas: ${cs.className} · Groepen: ${cs.groupCount}`;
-        $("classStagePill").textContent = `Stage: ${STAGE_LABELS[cs.stage] || cs.stage}`;
+        $("classStagePill").textContent = `Fase: ${STAGE_LABELS[cs.stage] || cs.stage}`;
 
-        // controls by stage
-        $("classDrawPersona").disabled = cs.stage !== "setup";
-        $("classDrawLocatie").disabled = cs.stage !== "persona_done";
-        $("classDrawModifier").disabled = cs.stage !== "locatie_done";
+        // controls by stage; the next step is the primary button and carries the current-step bar
+        $("classSetup").classList.add("secondary");
+        for(const [id, need] of [["classDrawPersona","setup"],["classDrawLocatie","persona_done"],["classDrawModifier","locatie_done"]]){
+          const current = cs.stage === need;
+          $(id).disabled = !current;
+          $(id).classList.toggle("secondary", !current);
+          if(current) $(id).setAttribute("aria-current", "step"); else $(id).removeAttribute("aria-current");
+        }
 
         // status
         const cap = canFit(cs.groupCount);
@@ -1516,9 +1744,9 @@ function openGroupFocus(groupId){
         const dlWarn = fileMode ? " PNG-export enkel via http(s)." : "";
 
         if(warn.length){
-          setStatus(true, "Klasmodus (limieten)", warn.join(" · ") + dlWarn);
+          setStatus("danger", "Klasmodus (limieten)", warn.join(" · ") + dlWarn);
         } else {
-          setStatus(false, "Klasmodus", "Trek kaarten per stap. Herrol per groep via wachtwoord." + dlWarn);
+          setStatus("info", "Klasmodus", "Trek kaarten per stap. Herrol per groep via wachtwoord." + dlWarn);
         }
 
         renderGroups(cs);
@@ -1562,16 +1790,14 @@ function openGroupFocus(groupId){
         }
 
         const right = document.createElement("div");
-right.style.display = "flex";
-right.style.gap = "8px";
-right.style.flexWrap = "wrap";
-right.style.alignItems = "center";
-right.style.justifyContent = "flex-end";
+        right.className = "groupTopRight";
 
-const btnFocus = document.createElement("button");
-btnFocus.className = "button secondary tiny";
-btnFocus.textContent = "🔍";
-btnFocus.addEventListener("click", () => openGroupFocus(g.id));
+        const btnFocus = document.createElement("button");
+        btnFocus.className = "button secondary tiny";
+        btnFocus.textContent = "🔍";
+        btnFocus.setAttribute("aria-label", `Kaarten van Groep ${g.id} vergroten`);
+        btnFocus.title = "Vergroten";
+        btnFocus.addEventListener("click", () => openGroupFocus(g.id));
 
 right.appendChild(btnFocus);
 right.appendChild(flags);
@@ -1597,6 +1823,7 @@ top.appendChild(right);
 
           const pick = g.picks[deckId];
           img.src = pick ? pick.src : filePath(deckId, 1);
+          img.alt = pick ? `${deckId.toUpperCase()} ${pick.index}` : `${deckId.toUpperCase()} nog niet getrokken`;
 
           mini.appendChild(img);
           mini.appendChild(cap);
@@ -1609,12 +1836,14 @@ top.appendChild(right);
         const btnDl = document.createElement("button");
         btnDl.className = "button secondary";
         btnDl.textContent = "Download";
+        btnDl.setAttribute("aria-label", `Download kaarten van Groep ${g.id}`);
         btnDl.disabled = isFileMode() || cs.stage !== "modifier_done" || !(g.picks.persona && g.picks.locatie && g.picks.modifier);
         btnDl.addEventListener("click", () => openDownloadModal({ type: "group", groupId: g.id }));
 
         const btnReroll = document.createElement("button");
         btnReroll.className = "button secondary";
         btnReroll.textContent = "Herrol";
+        btnReroll.setAttribute("aria-label", `Herrol Groep ${g.id}`);
         btnReroll.disabled = stageDecks(cs.stage).length === 0;
         btnReroll.addEventListener("click", () => {
           requirePassword(`Herrol voor Groep ${g.id}.`, async () => {
@@ -1622,7 +1851,8 @@ top.appendChild(right);
             await animateGroupThumbs(stageDecks(cs.stage)[0] || "persona", [g.id], 650);
             rerollGroupNoPass(g.id);
             setBusy(false);
-            setStatus(false, "Herrol uitgevoerd", `Groep ${g.id} kreeg nieuwe kaarten.`);
+            setStatus("success", "Herrol uitgevoerd", `Groep ${g.id} kreeg nieuwe kaarten.`);
+            document.querySelector(`[aria-label="Herrol Groep ${g.id}"]`)?.focus();
           });
         });
 
@@ -1690,7 +1920,7 @@ function bind(){
     btnResetAll.addEventListener("click", () => {
       requirePassword("Reset alles (demo + klas).", () => {
         hardResetState();
-        setStatus(false, "Reset", "Alles is gewist.");
+        setStatus("success", "Reset", "Alles is gewist.");
         render();
       });
     });
@@ -1730,7 +1960,7 @@ function bind(){
     demoResetBtn.addEventListener("click", () => {
       requirePassword("Herrol demo (wis demo-resultaat).", () => {
         demoResetNoPass();
-        setStatus(false, "Demo gereset", "Trek opnieuw: persona → locatie → modifier.");
+        setStatus("success", "Demo gereset", "Trek opnieuw: persona → locatie → modifier.");
       });
     });
   }
@@ -1754,14 +1984,17 @@ function bind(){
   }
 
   const classSetupBtn = $("classSetup");
-  if (classSetupBtn) classSetupBtn.addEventListener("click", () => openModal("modalClassSetup"));
+  if (classSetupBtn) classSetupBtn.addEventListener("click", () => {
+    $("classSetupError").textContent = "";
+    openModal("modalClassSetup");
+  });
 
   const classResetBtn = $("classReset");
   if (classResetBtn){
     classResetBtn.addEventListener("click", () => {
       requirePassword("Nieuwe klas starten (wis huidige klas).", () => {
         classResetNoPass();
-        setStatus(false, "Klas gewist", "Stel een nieuwe klas in.");
+        setStatus("success", "Klas gewist", "Stel een nieuwe klas in.");
       });
     });
   }
@@ -1786,11 +2019,18 @@ function bind(){
       const nRaw = $("inpGroupCount")?.value;
       const n = Math.max(1, Math.min(50, Number(nRaw || 0)));
 
-      if(!name || !Number.isFinite(n) || n < 1){
-        closeModal("modalClassSetup");
-        setStatus(false, "Input ontbreekt", "Vul klasnaam en aantal groepen in.");
+      const nameOk = !!name;
+      const countOk = !!nRaw && Number.isFinite(Number(nRaw)) && Number(nRaw) >= 1;
+      $("inpClassName").toggleAttribute("aria-invalid", !nameOk);
+      $("inpGroupCount").toggleAttribute("aria-invalid", !countOk);
+      if(!nameOk || !countOk){
+        $("classSetupError").textContent = !nameOk && !countOk
+          ? "Vul een klasnaam en het aantal groepen in."
+          : !nameOk ? "Vul een klasnaam in." : "Vul een aantal groepen in (1 tot 50).";
+        (!nameOk ? $("inpClassName") : $("inpGroupCount")).focus();
         return;
       }
+      $("classSetupError").textContent = "";
 
       createClassSession(name, n);
       closeModal("modalClassSetup");
@@ -1805,7 +2045,7 @@ function bind(){
       if(!cap.modifierOk) warns.push("MODIFIER");
       if(warns.length) msg += ` Limieten mogelijk overschreden: ${warns.join(", ")}.`;
 
-      setStatus(false, "Klas ingesteld", msg);
+      setStatus("success", "Klas ingesteld", msg);
       render();
     });
   }
@@ -1843,10 +2083,10 @@ function bind(){
         const base = getContextFilenameBase(downloadContext);
         await downloadThree(picks, base);
         setBusy(false);
-        setStatus(true, "Download klaar", "PNG’s zijn gedownload.");
+        setStatus("success", "Download klaar", "PNG’s zijn gedownload.");
       }catch{
         setBusy(false);
-        setStatus(true, "Download fout", "PNG-export faalde. Gebruik http(s) en controleer de SVG-bestanden.");
+        setStatus("danger", "Download fout", "PNG-export faalde. Gebruik http(s) en controleer de SVG-bestanden.");
       }
     });
   }
@@ -1864,10 +2104,10 @@ function bind(){
         const base = getContextFilenameBase(downloadContext);
         await downloadCombined(picks, base);
         setBusy(false);
-        setStatus(true, "Download klaar", "Gecombineerde PNG is gedownload.");
+        setStatus("success", "Download klaar", "Gecombineerde PNG is gedownload.");
       }catch{
         setBusy(false);
-        setStatus(true, "Download fout", "PNG-export faalde. Gebruik http(s) en controleer de SVG-bestanden.");
+        setStatus("danger", "Download fout", "PNG-export faalde. Gebruik http(s) en controleer de SVG-bestanden.");
       }
     });
   }
@@ -1878,11 +2118,72 @@ function bind(){
     focusCloseBtn.addEventListener("click", () => closeModal("modalGroupFocus"));
   }
 
+  // Keyboard: Enter submits the form-like dialogs, Escape closes the top dialog
+  $("inpPass").addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); handlePasswordOk(); } });
+  for(const id of ["inpClassName","inpGroupCount"]){
+    $(id).addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); $("classSetupOk").click(); } });
+  }
+  const escapeActions = {
+    modalIntro: () => { state.introSeen = true; saveState(); closeModal("modalIntro"); render(); },
+    modalClassSetup: () => closeModal("modalClassSetup"),
+    modalPass: () => $("passCancel").click(),
+    modalDownload: () => closeModal("modalDownload"),
+    modalGroupFocus: () => closeModal("modalGroupFocus")
+  };
+  document.addEventListener("keydown", (e) => {
+    if(e.key !== "Escape" || isBusy || !modalStack.length) return;
+    const top = modalStack[modalStack.length - 1].id;
+    if(escapeActions[top]){ e.preventDefault(); escapeActions[top](); }
+  });
+
+  // When the launch closes, release the page and put focus in the open dialog (if any)
+  document.addEventListener("dt:launch-closed", () => {
+    syncInert();
+    if(modalStack.length) focusInModal(modalStack[modalStack.length - 1].id);
+  });
+
   // SEB-light hardening
   document.addEventListener("contextmenu", (e) => e.preventDefault());
   document.addEventListener("dragstart", (e) => e.preventDefault());
 }
 
+
+    function repairRemovedCards(){
+      let changed = false;
+      const valid = (deckId, pick) => pick && pick.index >= 1 && pick.index <= CONFIG.decks[deckId].count;
+
+      for(const deckId of DECK_ORDER){
+        const pick = state.demo?.picks?.[deckId];
+        if(pick && !valid(deckId, pick)){
+          const idx = pickRandomIndex(deckId);
+          state.demo.picks[deckId] = { index: idx, src: filePath(deckId, idx), overflow: false };
+          changed = true;
+        }
+      }
+
+      const cs = state.classSession;
+      if(cs && cs.counts){
+        for(const deckId of DECK_ORDER){
+          const want = CONFIG.decks[deckId].count + 1;
+          if(Array.isArray(cs.counts[deckId]) && cs.counts[deckId].length > want){
+            cs.counts[deckId] = cs.counts[deckId].slice(0, want);
+            changed = true;
+          }
+        }
+        for(const g of cs.groups || []){
+          for(const deckId of DECK_ORDER){
+            const pick = g.picks?.[deckId];
+            if(pick && !valid(deckId, pick)){
+              const np = allocateOne(deckId, cs.counts, true);
+              g.picks[deckId] = { index: np.index, src: np.src };
+              g.overflow[deckId] = !!np.overflow;
+              changed = true;
+            }
+          }
+        }
+      }
+      if(changed) saveState();
+    }
 
     /* =========================
        Boot
@@ -1912,6 +2213,10 @@ function bind(){
         }
         saveState();
       }
+
+      // Repair saved state when a deck got smaller (PERSONA 5 was removed on 2026-12-11):
+      // trim usage counts and redraw any pick that points to a card that no longer exists.
+      repairRemovedCards();
 
       bind();
       render();

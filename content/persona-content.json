@@ -1,0 +1,491 @@
+{
+  "versie": 1,
+  "status": "concept v4 — één probleem per kaart (kenmerk × plek), locatie voor later; vijf stappen; kort voor 12-jarigen",
+  "voornaamwoorden": {
+    "zij": {
+      "vnw": "zij",
+      "bez": "haar",
+      "obj": "haar"
+    },
+    "hij": {
+      "vnw": "hij",
+      "bez": "zijn",
+      "obj": "hem"
+    },
+    "die": {
+      "vnw": "die",
+      "bez": "hun",
+      "obj": "hen"
+    }
+  },
+  "rollen": [
+    {
+      "id": "leerling-eerste-graad",
+      "titel": "Leerling eerste graad",
+      "leeftijd": [
+        12,
+        14
+      ],
+      "kaarttekst": "Zit in het eerste of tweede jaar van het middelbaar.",
+      "routine": "{Naam} zit in het eerste jaar en is een van de jongsten.",
+      "denkt": "Waar was dat lokaal ook alweer?",
+      "bron": "Febe (PERSONA 1), Yara (PERSONA 2)"
+    },
+    {
+      "id": "leerkracht-praktijkvak",
+      "titel": "Leerkracht praktijkvak",
+      "leeftijd": [
+        24,
+        62
+      ],
+      "kaarttekst": "Geeft les in techniek, wetenschappen, beeld of design thinking.",
+      "routine": "{Naam} geeft een praktijkvak aan groepen van twintig leerlingen.",
+      "denkt": "Is alles klaar voor de volgende groep?",
+      "bron": "Mevr. Jacobs (PERSONA 4)"
+    },
+    {
+      "id": "leerling-tweede-graad",
+      "titel": "Leerling tweede graad",
+      "leeftijd": [
+        14,
+        16
+      ],
+      "kaarttekst": "Zit in het derde of vierde jaar van het middelbaar.",
+      "routine": "{Naam} zit in het vierde jaar en wisselt vaak van lokaal.",
+      "denkt": "Hoe krijg ik al die taken op tijd af?",
+      "bron": "nieuw"
+    },
+    {
+      "id": "leerling-derde-graad",
+      "titel": "Leerling derde graad",
+      "leeftijd": [
+        16,
+        18
+      ],
+      "kaarttekst": "Zit in het vijfde of zesde jaar van het middelbaar.",
+      "routine": "{Naam} zit in het zesde jaar en werkt veel zelfstandig.",
+      "denkt": "Nog drie projecten deze week. Wanneer werk ik eraan?",
+      "bron": "nieuw"
+    },
+    {
+      "id": "nieuwkomer-okan",
+      "titel": "Leerling in de onthaalklas",
+      "leeftijd": [
+        12,
+        18
+      ],
+      "kaarttekst": "Leert Nederlands in de onthaalklas (OKAN).",
+      "routine": "{Naam} woont pas in België en leert Nederlands in de onthaalklas.",
+      "denkt": "Wat betekent dat woord op het bordje?",
+      "bron": "nieuw"
+    },
+    {
+      "id": "leerkracht-algemeen-vak",
+      "titel": "Leerkracht algemeen vak",
+      "leeftijd": [
+        24,
+        62
+      ],
+      "kaarttekst": "Geeft les in een vak zoals wiskunde, Nederlands of geschiedenis.",
+      "routine": "{Naam} geeft een algemeen vak aan meer dan honderd leerlingen per week.",
+      "denkt": "Welk lokaal heb ik het volgende uur ook alweer?",
+      "bron": "nieuw"
+    },
+    {
+      "id": "leerlingbegeleider",
+      "titel": "Leerlingbegeleider",
+      "leeftijd": [
+        26,
+        62
+      ],
+      "kaarttekst": "Helpt leerlingen die het moeilijk hebben.",
+      "routine": "{Naam} helpt in het zorgteam leerlingen die het moeilijk hebben.",
+      "denkt": "Hopelijk stoort niemand dit gesprek.",
+      "bron": "nieuw"
+    },
+    {
+      "id": "onderhoudsploeg",
+      "titel": "Medewerker onderhoudsploeg",
+      "leeftijd": [
+        20,
+        64
+      ],
+      "kaarttekst": "Houdt het schoolgebouw proper en in orde.",
+      "routine": "{Naam} zorgt dat het schoolgebouw elke ochtend proper en klaar is.",
+      "denkt": "Merkt iemand eigenlijk hoeveel werk dit is?",
+      "bron": "nieuw"
+    }
+  ],
+  "kenmerken": [
+    {
+      "id": "gebruikt-rolstoel",
+      "titel": "Gebruikt een rolstoel",
+      "kaarttekst": "Verplaatst zich met een rolstoel door de school.",
+      "situatie": "Op school rijdt {vnw} in een rolstoel van lokaal naar lokaal.",
+      "doet": "Neemt de lift als de anderen de trap nemen.",
+      "voelt": "Voelt zich buitengesloten als {vnw} als laatste binnenkomt.",
+      "frustraties": [
+        "{Plek} staan de tafels zo dicht dat {vnw} er niet door kan.",
+        "{Plek} staat alles in hoge kasten, buiten {bez} bereik."
+      ],
+      "citaat": "Iedereen moet altijd opschuiven als ik binnenkom. Dat voelt raar.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "zelfstandig kunnen bewegen",
+        "materiaal binnen handbereik",
+        "niet apart gezet worden"
+      ],
+      "bron": "Yara (PERSONA 2)"
+    },
+    {
+      "id": "ziet-wazig",
+      "titel": "Ziet wazig",
+      "kaarttekst": "Kleine letters en details zijn moeilijk te lezen.",
+      "situatie": "Ook met bril ziet {vnw} alles een beetje wazig.",
+      "doet": "Zit vooraan en buigt zich dicht over het werkblad.",
+      "voelt": "Wordt moe en gespannen in drukke, donkere lokalen.",
+      "frustraties": [
+        "{Plek} hangt alle info op een klein scherm achteraan.",
+        "{Plek} hangen zoveel affiches dat {vnw} de nooduitgang niet vindt."
+      ],
+      "citaat": "Ik zie dát er iets op het bord staat, niet wát.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "grote, goed leesbare informatie dichtbij",
+        "rustige visuele omgeving",
+        "voldoende en gelijkmatig licht"
+      ],
+      "bron": "Milan (PERSONA 3)"
+    },
+    {
+      "id": "hoort-minder-goed",
+      "titel": "Hoort minder goed",
+      "kaarttekst": "Draagt hoorapparaten en hoort weinig als het lawaaierig is.",
+      "situatie": "Met hoorapparaten hoort {vnw} goed, als het niet te lawaaierig is.",
+      "doet": "Kijkt naar de mond van wie praat.",
+      "voelt": "Is uitgeput na een dag in lawaaierige lokalen.",
+      "frustraties": [
+        "{Plek} galmt het zo hard dat {vnw} niemand goed verstaat.",
+        "{Plek} praten mensen vaak met de rug naar {obj} toe."
+      ],
+      "citaat": "Ik knik maar, ook als ik het niet gehoord heb.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "weinig galm en achtergrondgeluid",
+        "het gezicht van wie praat kunnen zien",
+        "informatie ook op papier of scherm"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "snel-overprikkeld",
+      "titel": "Snel overprikkeld",
+      "kaarttekst": "Lawaai, fel licht en drukte komen hard binnen.",
+      "situatie": "Na een drukke voormiddag zit {bez} hoofd helemaal vol.",
+      "doet": "Zet in de pauze oortjes in.",
+      "voelt": "Schrikt van plotse geluiden, zoals de schoolbel.",
+      "frustraties": [
+        "{Plek} praten zoveel mensen door elkaar dat {vnw} niets meer opneemt.",
+        "{Plek} flikkert het licht en zoemt de verwarming."
+      ],
+      "citaat": "Soms is het te veel. Dan hoor ik niks meer.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "een plek om even tot rust te komen",
+        "minder geluid en visuele drukte",
+        "weten wat er gaat gebeuren"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "leest-traag",
+      "titel": "Leest traag",
+      "kaarttekst": "Lezen en spellen kosten veel energie.",
+      "situatie": "Lezen gaat bij {obj} traag, en lange teksten kosten veel energie.",
+      "doet": "Laat teksten voorlezen door een app op de laptop.",
+      "voelt": "Schaamt zich als {vnw} hardop moet voorlezen.",
+      "frustraties": [
+        "{Plek} staan alle stappen in één lange tekst.",
+        "{Plek} hangen de regels in lange zinnen aan de muur."
+      ],
+      "citaat": "Als ik het hoor, snap ik het meteen.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "informatie met beeld en pictogrammen",
+        "korte instructies",
+        "kunnen luisteren zonder anderen te storen"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "woont-ver",
+      "titel": "Woont ver van school",
+      "kaarttekst": "Is elke dag lang onderweg met de bus.",
+      "situatie": "Elke dag zit {vnw} twee uur op de bus.",
+      "doet": "Is elke dag als een van de eersten op school.",
+      "voelt": "Voelt zich vaak moe en opgejaagd.",
+      "frustraties": [
+        "{Plek} is {vnw} ’s ochtends vaak al moe van de busrit.",
+        "{Plek} liggen {bez} natte jas en tas in de weg."
+      ],
+      "citaat": "Mijn dag begint om zes uur. Dat ziet niemand.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "een warme, rustige plek om te wachten",
+        "tijd en plek om te werken voor en na de lessen"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "nieuw-op-school",
+      "titel": "Is nieuw op school",
+      "kaarttekst": "Kent de school en de mensen nog niet.",
+      "situatie": "Sinds een paar weken is {vnw} nieuw, en {vnw} kent bijna niemand.",
+      "doet": "Volgt anderen om de weg te vinden.",
+      "voelt": "Voelt zich onzeker in drukke ruimtes vol onbekenden.",
+      "frustraties": [
+        "{Plek} vormt iedereen meteen groepjes, en {vnw} blijft over.",
+        "{Plek} weet {vnw} niet waar de spullen liggen."
+      ],
+      "citaat": "Iedereen weet waar alles is, behalve ik.",
+      "uitsluiten": {
+        "rollen": [
+          "nieuwkomer-okan"
+        ]
+      },
+      "docent_behoeften": [
+        "duidelijke oriëntatie en wegwijzers",
+        "makkelijk aansluiting vinden bij anderen"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "zorgt-thuis-voor-iemand",
+      "titel": "Zorgt thuis voor iemand",
+      "kaarttekst": "Helpt thuis veel mee in de zorg voor een familielid.",
+      "situatie": "Thuis zorgt {vnw} mee voor een zieke ouder.",
+      "doet": "Kijkt tussen de lessen op de gsm.",
+      "voelt": "Maakt zich zorgen als {vnw} onbereikbaar is.",
+      "frustraties": [
+        "{Plek} moet de gsm in de kast, waardoor {vnw} onrustig wordt.",
+        "{Plek} kan {vnw} nergens ongestoord naar huis bellen."
+      ],
+      "citaat": "Ik ben hier, maar mijn hoofd is soms thuis.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "bereikbaar kunnen blijven",
+        "een plek om ongestoord te bellen",
+        "begrip zonder op te vallen"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "doet-aan-topsport",
+      "titel": "Doet aan topsport",
+      "kaarttekst": "Traint bijna elke dag na school.",
+      "situatie": "Na school traint {vnw} bijna elke dag.",
+      "doet": "Heeft elke dag een grote sporttas bij.",
+      "voelt": "Voelt zich vaak moe en gehaast.",
+      "frustraties": [
+        "{Plek} staat {bez} grote sporttas in de weg.",
+        "{Plek} zit {vnw} met spierpijn op een harde stoel."
+      ],
+      "citaat": "Mijn sporttas is groter dan mijn bank.",
+      "uitsluiten": {
+        "rollen": [
+          "leerkracht-praktijkvak",
+          "leerkracht-algemeen-vak",
+          "leerlingbegeleider",
+          "onderhoudsploeg"
+        ]
+      },
+      "docent_behoeften": [
+        "veilige opbergplek voor grote spullen",
+        "kunnen eten en recupereren",
+        "efficiënt werken in weinig tijd"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "moet-veel-bewegen",
+      "titel": "Moet veel bewegen",
+      "kaarttekst": "Lang stilzitten lukt moeilijk.",
+      "situatie": "Lang stilzitten lukt {obj} moeilijk.",
+      "doet": "Wiebelt op de stoel tijdens lange uitleg.",
+      "voelt": "Ergert zich als anderen opmerkingen maken over {bez} onrust.",
+      "frustraties": [
+        "{Plek} moet iedereen lang op dezelfde plek blijven zitten.",
+        "{Plek} staan de tafels zo krap dat {vnw} anderen stoort."
+      ],
+      "citaat": "Als ik mag bewegen, kan ik juist béter luisteren.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "afwisselen tussen zitten, staan en bewegen",
+        "bewegingsruimte zonder anderen te storen"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "heeft-diabetes",
+      "titel": "Heeft diabetes",
+      "kaarttekst": "Meet elke dag de bloedsuiker en eet op vaste uren.",
+      "situatie": "Door diabetes meet {vnw} een paar keer per dag {bez} bloedsuiker.",
+      "doet": "Heeft altijd een meter en iets zoets bij.",
+      "voelt": "Voelt zich bekeken als {vnw} meet terwijl anderen kijken.",
+      "frustraties": [
+        "{Plek} wordt {vnw} soms duizelig, en niemand merkt het.",
+        "{Plek} moet {vnw} weg om te meten, en dan mist {vnw} iets."
+      ],
+      "citaat": "Iedereen kijkt als ik mijn suiker meet. Dat is vervelend.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "discreet kunnen meten en eten",
+        "een propere, rustige plek",
+        "water en eten binnen bereik"
+      ],
+      "bron": "nieuw"
+    },
+    {
+      "id": "loopt-met-krukken",
+      "titel": "Loopt tijdelijk met krukken",
+      "kaarttekst": "Heeft een blessure en loopt een paar weken met krukken.",
+      "situatie": "Sinds een sportblessure loopt {vnw} enkele weken met krukken.",
+      "doet": "Vertrekt vroeger om op tijd in het lokaal te zijn.",
+      "voelt": "Voelt zich traag en afhankelijk van anderen.",
+      "frustraties": [
+        "{Plek} staan tassen in de weg van {bez} krukken.",
+        "{Plek} kan {vnw} met krukken niets zelf dragen."
+      ],
+      "citaat": "Gewoon een boek meenemen is nu een heel project.",
+      "uitsluiten": {
+        "rollen": []
+      },
+      "docent_behoeften": [
+        "vrije doorgangen",
+        "materiaal ter plaatse",
+        "korte afstanden en zitplekken"
+      ],
+      "bron": "nieuw"
+    }
+  ],
+  "functies": [
+    {
+      "id": "steam",
+      "titel": "STEAM",
+      "type": "activiteit",
+      "plek": "in het labo",
+      "kaarttekst": "Een mini-labo om te bouwen, meten en testen.",
+      "uitleg": "Deze ruimte wordt gebruikt als kleine proefopstelling voor wetenschappen en techniek. Leerlingen bouwen, meten en testen er ideeën met water, elektriciteit en eenvoudige experimenten. Stevige werktafels, veilige stopcontacten en goed georganiseerde kasten maken het lokaal bruikbaar als mini-lab."
+    },
+    {
+      "id": "tc",
+      "titel": "T&C",
+      "type": "activiteit",
+      "plek": "in het taallokaal",
+      "kaarttekst": "Een ruimte om te lezen, praten en presenteren.",
+      "uitleg": "Deze ruimte ondersteunt de taalvakken volledig. Er zijn rustige leeshoeken, werkplekken voor duo's en een duidelijke plek om presentaties te geven. De inrichting helpt leerlingen zich te concentreren op teksten en gesprekken zonder afleiding van lawaai of visuele chaos."
+    },
+    {
+      "id": "beeld",
+      "titel": "Beeld",
+      "type": "activiteit",
+      "plek": "in het tekenlokaal",
+      "kaarttekst": "Een atelier om te tekenen, schilderen en knutselen.",
+      "uitleg": "Deze ruimte is bedoeld voor tekenen, schilderen, knutselen en maquettes. Er is veel, gelijkmatig licht en voldoende plaats om werkstukken neer te leggen en te laten drogen. Opbergrekken en kasten houden verf, papier en materiaal uit de weg, zodat leerlingen creatief kunnen werken zonder dat het lokaal een rommelhoek wordt."
+    },
+    {
+      "id": "design-thinking",
+      "titel": "Design Thinking",
+      "type": "activiteit",
+      "plek": "in het technieklokaal",
+      "kaarttekst": "Een maakplaats om prototypes te bouwen.",
+      "uitleg": "In deze ruimte bouwen leerlingen dingen: van kartonnen prototypes tot eenvoudige technische constructies. Grote werktafels, mobiele rekken met materiaal en duidelijke zones voor “bouwen”, “opbergen” en “opleveren” zorgen ervoor dat de ruimte snel kan wisselen tussen chaos tijdens het maken en orde aan het einde van de les."
+    },
+    {
+      "id": "studie-studio",
+      "titel": "Studie/Studio",
+      "type": "activiteit",
+      "plek": "in de studiezaal",
+      "kaarttekst": "Een stille ruimte om te studeren of op te nemen.",
+      "uitleg": "Deze ruimte is ontworpen om lawaai te dempen. Zachte vloeren, akoestische panelen of gordijnen en duidelijk afgescheiden stille hoeken verminderen echo en achtergrondgeluid. Daardoor kan de ruimte ook gebruikt worden voor geluidsopnames zoals een interview of podcast."
+    },
+    {
+      "id": "toegankelijk",
+      "titel": "Toegankelijk voor iedereen",
+      "type": "kwaliteit",
+      "plek": "in het klaslokaal",
+      "kaarttekst": "Een ruimte waar iedereen makkelijk binnen kan.",
+      "uitleg": "Deze ruimte houdt rekening met mensen die moeilijk stappen of hulpmiddelen gebruiken. Deuren gaan makkelijk open, gangen zijn breed en er staan geen losse obstakels in de looproute. Zithoeken en rustpunten bevinden zich dicht bij de belangrijkste werkplekken, zodat niemand grote afstanden moet afleggen."
+    },
+    {
+      "id": "open-school",
+      "titel": "Open school",
+      "type": "kwaliteit",
+      "plek": "in het gedeelde lokaal",
+      "kaarttekst": "Een ruimte die veel klassen en de buurt delen.",
+      "uitleg": "Deze ruimte wordt door verschillende klassen en vakken gedeeld. Tafelopstellingen zijn snel te verplaatsen en kasten kunnen dicht. Aan het einde van een les kan alles terug naar een “neutrale stand”, zodat de volgende groep zonder gedoe kan starten met een andere activiteit. ’s Avonds wordt deze ruimte verhuurd voor bv. een quiz of buurtvergadering."
+    },
+    {
+      "id": "duurzaam",
+      "titel": "Duurzaam",
+      "type": "kwaliteit",
+      "plek": "in het warme klaslokaal",
+      "kaarttekst": "Een ruimte die zuinig is met energie en materiaal.",
+      "uitleg": "Deze ruimte laat zien hoe je duurzaam kunt ontwerpen. Ze gebruikt veel daglicht, natuurlijke ventilatie en zo weinig mogelijk energieverslindende systemen. Materialen zijn herbruikbaar of recycleerbaar, en er is plaats om leerlingen bewust te maken van energiegebruik, afval en klimaat."
+    },
+    {
+      "id": "grote-groep",
+      "titel": "Grote groep",
+      "type": "kwaliteit",
+      "plek": "in de turnzaal",
+      "kaarttekst": "Een ruimte voor heel veel leerlingen tegelijk.",
+      "uitleg": "Deze ruimte moet tegelijk plaats bieden aan veel leerlingen. De indeling voorkomt opstoppingen bij ingangen en in smalle doorgangen. Meubilair kan snel verschoven worden van “presentatie” naar “groepjeswerk” en er zijn duidelijke verzamelplekken waar grote groepen les krijgen zonder chaos."
+    },
+    {
+      "id": "pauze",
+      "titel": "Pauze",
+      "type": "activiteit",
+      "plek": "in de refter",
+      "kaarttekst": "Een ruimte om te eten en te ontspannen.",
+      "uitleg": "Deze ruimte moet gebruikt kunnen worden door een grote groep leerlingen om boterhammen te eten. Na de lunch toveren we snel en ordelijk deze ruimte om naar de ideale plek voor enkele middagactiviteiten. Orde, netheid en goede organisatie zijn de troeven van jouw ruimte."
+    }
+  ],
+  "locaties": [
+    {
+      "id": "ter-zee",
+      "titel": "Ter zee",
+      "kaarttekst": "Op of naast het water bij de school.",
+      "uitleg": "De school ligt naast het water en daar komt een extra leer- of werkruimte te liggen. De ruimte kan op een ponton drijven of op palen boven het water staan, maar moet altijd veilig bereikbaar zijn voor leerlingen en leerkrachten. Het zicht op het water kan rustgevend zijn, maar wind, regen en geluid van leerlingen in kayaks kunnen afleiden. Ontwerpen op deze locatie vragen extra denkwerk over toegang en veiligheid."
+    },
+    {
+      "id": "in-de-lucht",
+      "titel": "In de lucht",
+      "kaarttekst": "Boven op het dak van de school.",
+      "uitleg": "De nieuwe ruimte komt boven op een bestaand schoolgebouw, bijvoorbeeld als een serre, paviljoen of extra verdieping. Leerlingen en leerkrachten bereiken deze plek via trap of lift, waardoor hoogte en veiligheid belangrijke thema's worden. Boven op het dak is er vaak meer licht en uitzicht, maar ook meer wind, zon en temperatuurverschil. Ontwerpen op deze locatie dagen je uit om slim om te gaan met buiteninvloeden en veilige toegang."
+    },
+    {
+      "id": "ter-land",
+      "titel": "Ter land",
+      "kaarttekst": "Onder de grond, onder de speelplaats.",
+      "uitleg": "De nieuwe ruimte ligt onder het schoolniveau, bijvoorbeeld onder de speelplaats of als verdiept lokaal. Het is een plek die minder zichtbaar is van buitenaf, maar waar je veel rust en beschutting kunt creëren. Licht, ventilatie en oriëntatie worden hier extra belangrijk. Deze ruimte kan je bereiken met tunnels, maar let op dat iedereen vlot én veilig hier naartoe kan!"
+    }
+  ]
+}
