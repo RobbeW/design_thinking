@@ -8,8 +8,11 @@
   <circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/>
 </symbol>
 <symbol id="rol-leerkracht-praktijkvak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M9.5 8.5H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h6M14.5 8.5H20a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-6M6.5 8.5v3M17.5 8.5v3"/>
-  <path d="M9.5 14.5v-9a2.5 2.5 0 0 1 5 0v9L12 21zM9.5 14.5h5"/>
+  <path d="M8 12v6h6z" fill="#A4C6D7" stroke="none"/>
+  <path d="M4 21V5l16 16z"/>
+  <path d="M8 12v6h6z"/>
+  <path d="M4 9h2M4 13h2M4 17h2"/>
+  <path d="M15 3l4 4-6.5 6.5-4 1 1-4z"/>
 </symbol>
 <symbol id="rol-leerling-tweede-graad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M8 21v-4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v4z" fill="#A4C6D7" stroke="none"/>
@@ -88,8 +91,11 @@
   <path d="M12 17C10 16 8 14.5 8 12.5c0-2.5 2.5-3 4 .5 1.5-3.5 4-3 4-.5 0 2-2 3.5-4 4.5z"/>
 </symbol>
 <symbol id="kenmerk-doet-aan-topsport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M8 9h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 9z"/>
-  <path d="M7 9c1.5-6 7.5-6 10 0M3.5 12.5h17M15 12.5V15"/>
+  <path d="M7 9h10v10H7z" fill="#A4C6D7" stroke="none"/>
+  <path d="M7 9h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 9z"/>
+  <path d="M7 9v10M17 9v10"/>
+  <path d="M9.5 9V6.5h5V9"/>
+  <path d="M10 13h4"/>
 </symbol>
 <symbol id="kenmerk-moet-veel-bewegen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M6.5 20.5v-4c0-2 2-3.5 2-5.5V7l4-1.5 2 4.5 4.5 2.5c1.5 1 2 2.5 2 4v3a1 1 0 0 1-1 1zM6.5 16.5H21"/>

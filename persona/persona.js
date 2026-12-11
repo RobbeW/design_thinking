@@ -3,6 +3,8 @@
    Content model: ../content/persona-model.md · data: ../content/persona-content.json */
 "use strict";
 
+const ASSET_VERSION = "2026-12-11b";   // keep equal to the ?v= in index.html (cache busting)
+
 const CFG = {
   contentUrl: "../content/persona-content.json",
   storageKey: "dt_persona_v1",
@@ -208,7 +210,7 @@ function useJoker(){
 
 /* ---------- rendering ---------- */
 function cardIcon(category, id, size, className = ""){
-  return `<svg class="persona-icon ${className}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icon-sprite.svg#${category}-${esc(id)}"></use></svg>`;
+  return `<svg class="persona-icon ${className}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icon-sprite.svg?v=${ASSET_VERSION}#${category}-${esc(id)}"></use></svg>`;
 }
 
 function chrome(){ $("demoBanner").hidden = mode !== "demo"; renderTimer(); }
@@ -394,7 +396,7 @@ function renderIdentity(area, reveal){
   area.innerHTML = `
     <div class="${reveal ? "aik-reveal" : ""}">
       <div class="step__head"><div><p class="step__kicker">Persona · stap ${IDENT + 1} van ${STEP_LABELS.length}</p>
-        <h1 tabindex="-1" id="viewTitle">Wie is je persona?</h1></div></div>
+        <h1 tabindex="-1" id="viewTitle">Hoe heet je persona?</h1></div></div>
       ${locked ? `<p class="notice is-time" role="status"><strong>Tijd is om!</strong> De app koos voor jou. Klik op Genereer.</p>` : ""}
       <div class="ident">
         <div class="panel">

@@ -9,7 +9,7 @@
 
 meta:
   version: 1
-  status: ready-for-workers
+  status: delivered-and-integrated
   owner: Director (scope, review, integration into the app)
   content_source: content/persona-content.json      # icon ids = element ids in this file
   brand_source: brand_motion.md                      # tokens below are copied from it
@@ -89,6 +89,7 @@ checks:
   command: "node design/check-icons.mjs"              # validates every file in persona/icons/ against this spec
   single_batch: "node design/check-icons.mjs --batch B1"
   visual_review: "design/icons-preview.html via http://localhost:8000/design/icons-preview.html (Director only)"
+  sprite: "node design/build-icon-sprite.mjs > persona/icon-sprite.svg   # after any icon change"
 
 # ---------------------------------------------------------------------------
 # 3. Placement inside the app (CSS px, origin = top-left of the component's border box)
@@ -422,6 +423,13 @@ sketch_review:
     toegankelijk: "the ramp is too small to notice. Make the ramp longer and lower (for example from x=10 to x=22 at the floor) and the door narrower."
     doet-aan-topsport: "reads as a basket or briefcase. Make it a duffel bag: rounded ends, a zip line across the top, a strap."
     moet-veel-bewegen: "the sneaker is too small at 16 px. Enlarge it to fill the 2-22 width and keep only two speed lines."
+
+# Delivery review (Director, 2026-12-11): all 33 delivered icons pass check-icons.mjs --complete.
+# Visual review at 16–128 px: 31 accepted as delivered. Redrawn by the Director:
+#   leerkracht-praktijkvak — the ruler-and-pencil cross read as an airplane; now a set square with a pencil.
+#   doet-aan-topsport — the bag with one big arched handle read as a hat or basket; now a duffel with a short handle.
+# Accepted with reservations (revisit after the pilot): hoort-minder-goed, loopt-met-krukken, moet-veel-bewegen.
+# Integrated in persona/ via persona/icon-sprite.svg (rebuild: node design/build-icon-sprite.mjs > persona/icon-sprite.svg).
 
 # ---------------------------------------------------------------------------
 # 5. Work batches — one worker at a time (harness rule), workers do not delegate.
