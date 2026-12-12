@@ -80,7 +80,7 @@ code{font-size:.92em;background:var(--brand-tint);padding:1px 5px;border-radius:
 .button.secondary:hover:not([disabled]){background:var(--brand-tint);color:var(--brand-primary);border-color:var(--brand-primary-hover)}
 .button.danger{background:var(--danger);border-color:var(--danger)}
 .button.danger:hover:not([disabled]){background:#8E1E18;border-color:#8E1E18}
-.button.small{min-height:38px;padding:6px 14px;font-size:14px}
+.button.small{min-height:44px;padding:6px 14px;font-size:14px}
 .button.big{min-height:52px;padding:12px 26px;font-size:17px}
 .button[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -113,8 +113,8 @@ code{font-size:.92em;background:var(--brand-tint);padding:1px 5px;border-radius:
 .stepper .s-pick{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stepper button[aria-current="step"]{background:var(--brand-tint);border-color:var(--brand-primary)}
 .stepper__bar{
-  position:absolute;left:0;top:0;height:3px;border-radius:2px;background:var(--brand-primary);
-  pointer-events:none;transition:transform var(--motion-medium) var(--ease-standard),width var(--motion-medium) var(--ease-standard);
+  position:absolute;left:0;top:0;height:3px;border-radius:0;width:100px;transform-origin:0 0;background:var(--brand-primary);
+  pointer-events:none;transition:transform var(--motion-medium) var(--ease-standard);
 }
 .stepper__bar.no-anim{transition:none}
 
@@ -298,7 +298,7 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 .gen__card{
   position:absolute;left:50%;top:66%;width:92px;height:122px;margin:-61px 0 0 -46px;
   display:block;padding:56px 8px 8px;border-radius:12px;border:2px solid var(--brand-primary);
-  background:var(--bg-card,#fff);color:var(--brand-primary);font-size:11px;font-weight:700;text-align:center;line-height:1.2;
+  background:var(--bg-card,#fff);color:var(--brand-primary);font-size:12px;font-weight:700;text-align:center;line-height:1.2;
   animation:gen-gather 420ms var(--ease-out) both;
 }
 .gen__icon{position:absolute;left:28px;top:16px}

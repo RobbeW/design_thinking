@@ -3,7 +3,7 @@
    Content model: ../content/persona-model.md · data: ../content/persona-content.json */
 "use strict";
 
-const ASSET_VERSION = "2026-12-11b";   // keep equal to the ?v= in index.html (cache busting)
+const ASSET_VERSION = "2026-12-12a";   // keep equal to the ?v= in index.html (cache busting)
 
 const CFG = {
   contentUrl: "../content/persona-content.json",
@@ -312,8 +312,7 @@ function moveStepperBar(){
   if(!cur || !bar) return;
   const a = cur.getBoundingClientRect(), b = wrap.getBoundingClientRect();
   if(!stepperBarPlaced){ bar.classList.add("no-anim"); }
-  bar.style.width = `${a.width - 20}px`;
-  bar.style.transform = `translate(${a.left - b.left + 10}px, ${a.top - b.top}px)`;
+  bar.style.transform = `translate(${a.left - b.left + 10}px, ${a.top - b.top}px) scaleX(${(a.width - 20) / 100})`;
   if(!stepperBarPlaced){ void bar.offsetWidth; bar.classList.remove("no-anim"); stepperBarPlaced = true; }
 }
 addEventListener("resize", () => { const bar = document.querySelector(".stepper__bar"); if(bar){ bar.classList.add("no-anim"); moveStepperBar(); requestAnimationFrame(() => bar.classList.remove("no-anim")); } });

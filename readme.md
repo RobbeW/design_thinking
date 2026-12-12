@@ -1,27 +1,41 @@
-# Design Thinking — Kaarten Shuffler
+# Design Thinking
 
-Kleine webtool voor een Design Thinking-opdracht: leerlingen trekken willekeurig **3 kaarten** (PERSONA, LOCATIE, MODIFIER). De trekking wordt opgeslagen in **localStorage** zodat herrollen niet kan zonder vrijgave.
+Tools voor "inleven en begrijpen" (12-jarigen).
 
-## Structuur
-- `index.html`
-- `SVG/`
-  - `PERSONA 1.svg`, `PERSONA 2.svg`, …
-  - `LOCATIE 1.svg`, `LOCATIE 2.svg`, …
-  - `MODIFIER 1.svg`, `MODIFIER 2.svg`, …
+## Twee tools
 
-## Gebruik (lokaal testen)
-PNG-export werkt niet via `file://`. Gebruik een lokale webserver.
+- `persona/` is de Persona-bouwer. Je kiest in 5 stappen een rol, kenmerk, functie, locatie en naam. Telkens kies je 1 van 3 kaarten, je hebt 1 joker en een timer van 5 minuten. Met "genereer" krijg je een personakaart met één probleem en het werkblad "Kies 1 probleem". Afdrukken of PDF kan, er is een demo-modus en een leerkrachtmenu.
+- `index.html` is de oudere kaarten-shuffler (klasmodus/demo, kaarten uit `SVG/`).
 
+## Lokaal starten
 
+Draai in de projectmap `python3 -m http.server 8000` en open http://localhost:8000/persona/ (niet via file://).
 
-Werking
-Leerling vult naam (en evt. buddy’s met +) in.
+## Tijd instellen voor de klas
 
-Tool toont shuffle-animatie en kiest 3 kaarten.
+Gebruik een link met `?minuten=7`.
 
-Resultaat wordt vastgezet via localStorage.
+## Inhoud aanpassen
 
-Herrol kan enkel na wachtwoordprompt (Accenture).
+- Inhoud: `content/persona-content.json`
+- Regels: `content/persona-model.md`
+- Controle: `node content/check-content.mjs content/persona-content.json`
 
-Resultaat kan worden gedownload als PNG (3 losse of 1 gecombineerd).
+## Iconen
 
+- Spec: `design/icons.yaml`
+- Controle: `node design/check-icons.mjs --complete`
+- Sprite opnieuw bouwen: `node design/build-icon-sprite.mjs > persona/icon-sprite.svg`
+- Preview: http://localhost:8000/design/icons-preview.html
+
+## Na elke wijziging aan persona/
+
+Verhoog `?v=` in `persona/index.html` én `ASSET_VERSION` in `persona/persona.js`.
+
+## Mappen
+
+- `SVG/`: kaarten van de oude tool
+- `Afbeeldingen/`: bronillustraties (niet gebruikt door de apps; voor latere portretten/achtergronden)
+- `assets/favicon.png`
+
+© 2026 Robbe Wulgaert · AI in de Klas · aiindeklas.be

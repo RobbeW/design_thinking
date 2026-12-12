@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#001E2D" />
   <title>Persona-bouwer — Design Thinking</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <link rel="stylesheet" href="persona.css?v=2026-12-11b" />
+  <link rel="stylesheet" href="persona.css?v=2026-12-12a" />
 </head>
 <body>
   <!-- ===== LAUNCH (skipped by any key, pointer press or drop) ===== -->
@@ -37,12 +37,14 @@
       if (seen || document.visibilityState === "hidden") { el.remove(); return; }
       try { sessionStorage.setItem(KEY, "1"); } catch(e) {}
       window.__dtLaunchOpen = true;
+      document.addEventListener("DOMContentLoaded", function(){ var app = document.getElementById("app"); if (app && window.__dtLaunchOpen) app.inert = true; });
       var closed = false, timer;
       function close(fast){
         if (closed) return; closed = true; clearTimeout(timer);
         ["keydown","pointerdown","drop"].forEach(function(t){ window.removeEventListener(t, onSkip, true); });
         el.classList.add("is-leaving");
         window.__dtLaunchOpen = false;
+        var app = document.getElementById("app"); if (app) app.inert = false;
         document.dispatchEvent(new Event("dt:launch-closed"));
         setTimeout(function(){ el.remove(); }, fast ? 0 : 240);
       }
@@ -130,6 +132,6 @@
     </form>
   </dialog>
 
-  <script src="persona.js?v=2026-12-11b"></script>
+  <script src="persona.js?v=2026-12-12a"></script>
 </body>
 </html>
